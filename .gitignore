@@ -5,3 +5,4 @@ tools/
 data/
 runs/
 .env
+*.egg-info/
