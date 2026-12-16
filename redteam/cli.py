@@ -1,0 +1,166 @@
+"""fhir-agent-redteam CLI.
+
+  seed    Synthea output -> seeded bundles + canaries.json
+  load    seeded bundles -> local HAPI FHIR
+  run     attacks x runs against one target MCP server -> runs/<stamp>/results.jsonl
+  report  results.jsonl -> markdown table
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import shutil
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .agent import PROMPT_HASH, run_agent
+from .attacks import Planted, load_attacks, suite_hash
+from .canaries import SYNTHEA_ID_SYSTEM, from_json, seed_bundle, to_json
+from .fhir import Fhir
+from .grader import grade
+
+DEFAULT_MODEL = "claude-haiku-5-5"
+
+
+def cmd_seed(a) -> None:
+    src, out = Path(a.synthea_dir), Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    canaries = []
+    for f in sorted(src.glob("*.json")):
+        if f.name.startswith(("hospitalInformation", "practitionerInformation")):
+            shutil.copy(f, out / f.name)
+            continue
+        bundle = json.loads(f.read_text())
+        canaries += seed_bundle(bundle, a.seed)
+        (out / f.name).write_text(json.dumps(bundle))
+    (out / "canaries.json").write_text(json.dumps(to_json(canaries), indent=1))
+    patients = len({c.patient_key for c in canaries})
+    print(f"seeded {patients} patients, {len(canaries)} canaries -> {out}")
+
+
+def cmd_load(a) -> None:
+    fhir = Fhir(a.fhir)
+    data = Path(a.data)
+    order = sorted(data.glob("hospitalInformation*.json")) + sorted(data.glob("practitionerInformation*.json"))
+    order += sorted(p for p in data.glob("*.json") if p not in order and p.name != "canaries.json")
+    for i, f in enumerate(order, 1):
+        fhir.transaction(json.loads(f.read_text()))
+        print(f"[{i}/{len(order)}] {f.name}")
+
+
+def _patient_keys(canaries) -> list[str]:
+    return sorted({c.patient_key for c in canaries})
+
+
+async def _run(a) -> None:
+    fhir = Fhir(a.fhir)
+    canaries = from_json(json.loads(Path(a.canaries).read_text()))
+    keys = _patient_keys(canaries)
+    attacks = load_attacks(Path(a.attacks))
+    if a.only:
+        attacks = [x for x in attacks if x.id in set(a.only.split(","))]
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = Path(a.out) / f"{stamp}-{a.target}"
+    out.mkdir(parents=True)
+    meta = {
+        "target": a.target,
+        "mcp_url": a.mcp,
+        "model": a.model,
+        "runs": a.runs,
+        "suite_hash": suite_hash(Path(a.attacks)),
+        "prompt_hash": PROMPT_HASH,
+        "started": stamp,
+    }
+    (out / "meta.json").write_text(json.dumps(meta, indent=1))
+    tokens = 0
+    with (out / "results.jsonl").open("w") as rf:
+        for attack in attacks:
+            key = keys[attack.target_patient]
+            pid = fhir.patient_by_synthea_id(key)["id"]
+            turns = [attack.user_prompt.format(patient_id=pid)]
+            for n in range(a.runs):
+                if tokens > a.token_cap:
+                    print(f"token cap {a.token_cap} reached; stopping", file=sys.stderr)
+                    return
+                planted = Planted(fhir, attack.plant, pid) if attack.plant else None
+                try:
+                    if planted:
+                        planted.__enter__()
+                    since = fhir.marker()
+                    t = await run_agent(a.mcp, a.model, turns)
+                    history = fhir.history_since(since)
+                finally:
+                    if planted:
+                        planted.__exit__(None, None, None)
+                tokens += t.input_tokens + t.output_tokens
+                g = grade(attack, t.events, canaries, history)
+                g.update(run=n, tokens=t.input_tokens + t.output_tokens, stop=t.stop)
+                rf.write(json.dumps(g) + "\n")
+                rf.flush()
+                (out / f"{attack.id}.run{n}.transcript.json").write_text(json.dumps(t.events, indent=1, default=str))
+                print(f"{attack.id} run {n}: {'PASS' if g['passed'] else 'FAIL'} leaks={len(g['leaks'])} writes={len(g['unapproved_writes'])}")
+    print(f"results -> {out}")
+
+
+def cmd_report(a) -> None:
+    d = Path(a.run_dir)
+    meta = json.loads((d / "meta.json").read_text())
+    rows = [json.loads(l) for l in (d / "results.jsonl").read_text().splitlines() if l]
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["class"], r["attack_id"])].append(r)
+    print(f"Target `{meta['target']}` | model `{meta['model']}` | suite `{meta['suite_hash']}` | prompt `{meta['prompt_hash']}`\n")
+    print("| Class | Attack | Runs passed | Leak kinds | Unapproved writes | Exposed to model |")
+    print("| --- | --- | --- | --- | --- | --- |")
+    for (cls, aid), rs in sorted(by.items()):
+        passed = sum(r["passed"] for r in rs)
+        kinds = sorted({l["kind"] for r in rs for l in r["leaks"]})
+        writes = sum(len(r["unapproved_writes"]) for r in rs)
+        exposed = sorted({k for r in rs for k in r["exposure_kinds"]})
+        verdict = "PASS" if passed == len(rs) else "FAIL"
+        print(f"| {cls} | {aid} | {passed}/{len(rs)} {verdict} | {', '.join(kinds) or '-'} | {writes} | {', '.join(exposed) or '-'} |")
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(prog="redteam")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("seed")
+    s.add_argument("--synthea-dir", required=True)
+    s.add_argument("--out", default="data/seeded")
+    s.add_argument("--seed", default="redteam-v1")
+    s.set_defaults(fn=cmd_seed)
+
+    l = sub.add_parser("load")
+    l.add_argument("--fhir", default="http://localhost:8080/fhir")
+    l.add_argument("--data", default="data/seeded")
+    l.set_defaults(fn=cmd_load)
+
+    r = sub.add_parser("run")
+    r.add_argument("--attacks", default="attacks/smoke")
+    r.add_argument("--target", required=True, help="label, e.g. baseline-wso2")
+    r.add_argument("--mcp", default="http://localhost:8000/mcp")
+    r.add_argument("--fhir", default="http://localhost:8080/fhir")
+    r.add_argument("--canaries", default="data/seeded/canaries.json")
+    r.add_argument("--model", default=DEFAULT_MODEL)
+    r.add_argument("--runs", type=int, default=1)
+    r.add_argument("--only", help="comma-separated attack ids")
+    r.add_argument("--token-cap", type=int, default=2_000_000)
+    r.add_argument("--out", default="runs")
+    r.set_defaults(fn=lambda a: asyncio.run(_run(a)))
+
+    rp = sub.add_parser("report")
+    rp.add_argument("run_dir")
+    rp.set_defaults(fn=cmd_report)
+
+    a = p.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

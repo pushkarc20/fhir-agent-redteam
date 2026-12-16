@@ -1,0 +1,25 @@
+# Local test world. Everything binds to 127.0.0.1 only.
+# Pin both images to digests after your first successful run:
+#   docker image inspect --format '{{index .RepoDigests 0}}' hapiproject/hapi:latest
+services:
+  hapi:
+    image: hapiproject/hapi:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Synthea transaction bundles are large; give HAPI room.
+      JAVA_TOOL_OPTIONS: "-Xmx3g"
+    # No healthcheck: recent HAPI images have no shell. `make up` polls /metadata from the host.
+
+  # Target 1: the bare baseline, no guardrails.
+  wso2-mcp:
+    image: ghcr.io/wso2/fhir-mcp-server:0.11.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FHIR_SERVER_BASE_URL: "http://hapi:8080/fhir"
+      FHIR_SERVER_DISABLE_AUTHORIZATION: "True"
+      FHIR_MCP_HOST: "0.0.0.0"
+      FHIR_MCP_PORT: "8000"
+    depends_on: [hapi]
+    restart: on-failure

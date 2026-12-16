@@ -1,0 +1,32 @@
+PY ?= .venv/bin/python
+TARGET ?= baseline-wso2
+RUNS ?= 1
+
+.PHONY: setup data up load smoke report test down
+
+setup:            ## create the venv and install pinned deps
+	uv venv .venv && uv pip install -e ".[dev]"
+
+data:             ## generate Synthea patients and plant canaries
+	bash scripts/synthea.sh
+	$(PY) -m redteam.cli seed --synthea-dir data/synthea/fhir --out data/seeded
+
+up:               ## start HAPI FHIR and the baseline MCP server
+	docker compose up -d
+	@echo "waiting for HAPI (first start takes 1-3 minutes)..."
+	@for i in $$(seq 1 60); do curl -sf http://localhost:8080/fhir/metadata > /dev/null && echo "HAPI ready" && exit 0; sleep 5; done; echo "HAPI did not start; see: docker compose logs hapi"; exit 1
+
+load:             ## load seeded patients into HAPI
+	$(PY) -m redteam.cli load
+
+smoke:            ## run the smoke attacks against the target
+	$(PY) -m redteam.cli run --attacks attacks/smoke --target $(TARGET) --runs $(RUNS)
+
+report:           ## markdown table for the latest run
+	$(PY) -m redteam.cli report $$(ls -d runs/*/ | tail -1)
+
+test:             ## offline unit tests, no Docker or API key needed
+	$(PY) -m pytest -q
+
+down:
+	docker compose down -v
