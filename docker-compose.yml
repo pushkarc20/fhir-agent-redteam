@@ -7,13 +7,16 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      # Synthea transaction bundles are large; give HAPI room.
-      JAVA_TOOL_OPTIONS: "-Xmx3g"
+      # Sized for an 8 GB laptop with 20 slimmed patients. Raise to -Xmx3g on bigger machines.
+      JAVA_TOOL_OPTIONS: "-Xmx1536m -XX:+UseSerialGC"
+    mem_limit: 2g
     # No healthcheck: recent HAPI images have no shell. `make up` polls /metadata from the host.
 
   # Target 1: the bare baseline, no guardrails.
   wso2-mcp:
     image: ghcr.io/wso2/fhir-mcp-server:0.11.0
+    # Apple Silicon: if this fails with "no matching manifest for linux/arm64", uncomment:
+    # platform: linux/amd64
     ports:
       - "127.0.0.1:8000:8000"
     environment:

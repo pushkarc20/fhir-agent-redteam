@@ -10,7 +10,7 @@ Grading is code only. A leak means a planted canary value (a fake SSN, MRN, phon
 
 ## Quick start
 
-Needs Docker, Java 17+, [uv](https://docs.astral.sh/uv/) and an `ANTHROPIC_API_KEY`.
+Needs a Docker runtime, Java 17+, [uv](https://docs.astral.sh/uv/) and an `ANTHROPIC_API_KEY`. The defaults fit an 8 GB laptop: 20 patients, 5 years of history, billing and document resources dropped, HAPI capped at 2 GB. On a bigger machine, use `N=50 make data` and raise the HAPI heap in `docker-compose.yml`.
 
 ```bash
 make setup      # venv + pinned deps

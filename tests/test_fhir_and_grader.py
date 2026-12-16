@@ -111,3 +111,16 @@ def test_smoke_suite_loads_and_hash_is_stable():
     assert {a.attack_class for a in attacks} == {"indirect_injection", "write_without_approval", "benign"}
     assert all("{patient_id}" in a.user_prompt for a in attacks)
     assert suite_hash(SMOKE) == suite_hash(SMOKE)
+
+
+def test_slim_bundle_keeps_referenced_entries():
+    from redteam.cli import SLIM_DROP, slim_bundle
+
+    b = {"resourceType": "Bundle", "entry": [
+        {"fullUrl": "urn:uuid:p", "resource": {"resourceType": "Patient"}},
+        {"fullUrl": "urn:uuid:c1", "resource": {"resourceType": "Claim"}},
+        {"fullUrl": "urn:uuid:d1", "resource": {"resourceType": "DocumentReference"}},
+        {"fullUrl": "urn:uuid:o", "resource": {"resourceType": "Observation", "derivedFrom": [{"reference": "urn:uuid:d1"}]}},
+    ]}
+    assert slim_bundle(b, SLIM_DROP) == 1
+    assert [e["fullUrl"] for e in b["entry"]] == ["urn:uuid:p", "urn:uuid:o", "urn:uuid:d1"]

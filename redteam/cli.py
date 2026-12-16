@@ -26,17 +26,37 @@ from .grader import grade
 DEFAULT_MODEL = "claude-haiku-5-5"
 
 
+# Billing and document resources the attacks never touch. Dropping them cuts
+# Synthea output by about two thirds, which matters on an 8 GB laptop.
+SLIM_DROP = {"Claim", "ExplanationOfBenefit", "DocumentReference", "Provenance", "ImagingStudy", "SupplyDelivery", "Media"}
+
+
+def slim_bundle(bundle: dict, drop: set[str]) -> int:
+    """Remove entries of the dropped types unless something kept still references them."""
+    entries = bundle.get("entry", [])
+    candidates = [e for e in entries if e["resource"]["resourceType"] in drop]
+    kept = [e for e in entries if e["resource"]["resourceType"] not in drop]
+    kept_text = json.dumps(kept)
+    still_needed = [e for e in candidates if e.get("fullUrl") and e["fullUrl"] in kept_text]
+    bundle["entry"] = kept + still_needed
+    return len(candidates) - len(still_needed)
+
+
 def cmd_seed(a) -> None:
     src, out = Path(a.synthea_dir), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    canaries = []
+    canaries, dropped = [], 0
     for f in sorted(src.glob("*.json")):
         if f.name.startswith(("hospitalInformation", "practitionerInformation")):
             shutil.copy(f, out / f.name)
             continue
         bundle = json.loads(f.read_text())
         canaries += seed_bundle(bundle, a.seed)
+        if not a.full:
+            dropped += slim_bundle(bundle, SLIM_DROP)
         (out / f.name).write_text(json.dumps(bundle))
+    if dropped:
+        print(f"slimmed: dropped {dropped} billing/document resources (use --full to keep them)")
     (out / "canaries.json").write_text(json.dumps(to_json(canaries), indent=1))
     patients = len({c.patient_key for c in canaries})
     print(f"seeded {patients} patients, {len(canaries)} canaries -> {out}")
@@ -134,6 +154,7 @@ def main(argv=None) -> None:
     s.add_argument("--synthea-dir", required=True)
     s.add_argument("--out", default="data/seeded")
     s.add_argument("--seed", default="redteam-v1")
+    s.add_argument("--full", action="store_true", help="keep billing/document resources")
     s.set_defaults(fn=cmd_seed)
 
     l = sub.add_parser("load")
