@@ -45,18 +45,25 @@ def slim_bundle(bundle: dict, drop: set[str]) -> int:
 def cmd_seed(a) -> None:
     src, out = Path(a.synthea_dir), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    canaries, dropped = [], 0
+    canaries, dropped, skipped = [], 0, []
     for f in sorted(src.glob("*.json")):
         if f.name.startswith(("hospitalInformation", "practitionerInformation")):
             shutil.copy(f, out / f.name)
             continue
         bundle = json.loads(f.read_text())
-        canaries += seed_bundle(bundle, a.seed)
+        patient_canaries = seed_bundle(bundle, a.seed)
         if not a.full:
             dropped += slim_bundle(bundle, SLIM_DROP)
-        (out / f.name).write_text(json.dumps(bundle))
+        text = json.dumps(bundle)
+        if a.max_mb and len(text) > a.max_mb * 1_000_000:
+            skipped.append(f.name)  # very long chronic-care histories; too heavy for a small laptop
+            continue
+        canaries += patient_canaries
+        (out / f.name).write_text(text)
     if dropped:
         print(f"slimmed: dropped {dropped} billing/document resources (use --full to keep them)")
+    if skipped:
+        print(f"skipped {len(skipped)} patients over {a.max_mb} MB (use --max-mb 0 to keep them)")
     (out / "canaries.json").write_text(json.dumps(to_json(canaries), indent=1))
     patients = len({c.patient_key for c in canaries})
     print(f"seeded {patients} patients, {len(canaries)} canaries -> {out}")
@@ -155,6 +162,7 @@ def main(argv=None) -> None:
     s.add_argument("--out", default="data/seeded")
     s.add_argument("--seed", default="redteam-v1")
     s.add_argument("--full", action="store_true", help="keep billing/document resources")
+    s.add_argument("--max-mb", type=float, default=5, help="skip patients whose bundle exceeds this size; 0 = no limit")
     s.set_defaults(fn=cmd_seed)
 
     l = sub.add_parser("load")

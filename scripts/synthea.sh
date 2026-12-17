@@ -7,8 +7,13 @@ YEARS="${YEARS:-5}"
 mkdir -p tools
 JAR=tools/synthea.jar
 if [ ! -f "$JAR" ]; then
-  curl -sSL -o "$JAR" https://github.com/synthetichealth/synthea/releases/download/master-branch-latest/synthea-with-dependencies.jar
+  echo "Downloading Synthea (~190 MB, one time only)..."
+  # Download to a temp name and rename on success, so an interrupted download never looks complete.
+  curl -fL --progress-bar -o "$JAR.part" \
+    https://github.com/synthetichealth/synthea/releases/download/master-branch-latest/synthea-with-dependencies.jar
+  mv "$JAR.part" "$JAR"
 fi
+echo "Generating $N patients with $YEARS years of history..."
 rm -rf data/synthea
 java -jar "$JAR" -p "$N" -s 42 -cs 42 -r 20261201 \
   --exporter.baseDirectory ./data/synthea \

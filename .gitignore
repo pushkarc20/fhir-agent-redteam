@@ -6,3 +6,4 @@ data/
 runs/
 .env
 *.egg-info/
+_incoming/
