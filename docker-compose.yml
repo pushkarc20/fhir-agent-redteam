@@ -14,9 +14,9 @@ services:
 
   # Target 1: the bare baseline, no guardrails.
   wso2-mcp:
-    image: ghcr.io/wso2/fhir-mcp-server:0.11.0
-    # Apple Silicon: if this fails with "no matching manifest for linux/arm64", uncomment:
-    # platform: linux/amd64
+    # Built locally from the pinned PyPI release (no prebuilt image is published for 0.11.0).
+    build: ./targets/wso2
+    image: local/wso2-fhir-mcp:0.11.0
     ports:
       - "127.0.0.1:8000:8000"
     environment:

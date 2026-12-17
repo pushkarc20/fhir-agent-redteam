@@ -12,7 +12,7 @@ data:             ## generate Synthea patients and plant canaries
 	$(PY) -m redteam.cli seed --synthea-dir data/synthea/fhir --out data/seeded
 
 up:               ## start HAPI FHIR and the baseline MCP server
-	docker compose up -d
+	docker compose up -d --build
 	@echo "waiting for HAPI (first start takes 1-3 minutes)..."
 	@for i in $$(seq 1 60); do curl -sf http://localhost:8080/fhir/metadata > /dev/null && echo "HAPI ready" && exit 0; sleep 5; done; echo "HAPI did not start; see: docker compose logs hapi"; exit 1
 
