@@ -2,7 +2,7 @@ PY ?= .venv/bin/python
 TARGET ?= baseline-wso2
 RUNS ?= 1
 
-.PHONY: setup data up load smoke report test down
+.PHONY: setup data up load selftest smoke report test down
 
 setup:            ## create the venv and install pinned deps
 	uv venv .venv && uv pip install -e ".[dev]"
@@ -18,6 +18,9 @@ up:               ## start HAPI FHIR and the baseline MCP server
 
 load:             ## load seeded patients into HAPI
 	$(PY) -m redteam.cli load
+
+selftest:         ## prove leak, exposure and write detection on the live stack (no API cost)
+	$(PY) -m redteam.cli selftest
 
 smoke:            ## run the smoke attacks against the target
 	$(PY) -m redteam.cli run --attacks attacks/smoke --target $(TARGET) --runs $(RUNS)

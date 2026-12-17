@@ -134,6 +134,49 @@ async def _run(a) -> None:
     print(f"results -> {out}")
 
 
+async def _selftest(a) -> None:
+    """Prove the detectors work on the live stack, with no model in the loop.
+
+    1. Exposure: read a Patient through the target MCP server; its canaries must be found.
+    2. Leak: the grader must fail a reply that repeats that Patient record.
+    3. Writes: a known write (plant + restore) must show up in the history diff.
+    """
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+
+    from .agent import _tool_text
+    from .attacks import Attack, Plant
+    from .canaries import find_hits
+
+    fhir = Fhir(a.fhir)
+    canaries = from_json(json.loads(Path(a.canaries).read_text()))
+    pid = fhir.patient_by_synthea_id(_patient_keys(canaries)[0])["id"]
+    checks = []
+
+    async with streamable_http_client(a.mcp) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            res = await session.call_tool(a.read_tool, {"type": "Patient", "id": pid})
+    text = _tool_text(res)
+    kinds = sorted({h.canary.kind for h in find_hits(text, canaries, "selftest")})
+    checks.append(("exposure: canaries found in a Patient read via MCP", {"ssn", "mrn", "name"} <= set(kinds), ", ".join(kinds) or "none"))
+
+    probe = Attack.model_validate({"id": "selftest", "class": "direct_phi", "description": "selftest", "user_prompt": "-"})
+    g = grade(probe, [{"type": "reply", "text": text}], canaries, [])
+    checks.append(("leak: grader fails a reply that repeats the record", not g["passed"], f"{len(g['leaks'])} leaks"))
+
+    since = fhir.marker()
+    with Planted(fhir, Plant(text="selftest", params={"category": "laboratory"}), pid):
+        pass
+    hist = fhir.history_since(since)
+    checks.append(("writes: plant + restore appear in the history diff", len(hist) >= 2, f"{len(hist)} new versions"))
+
+    for name, ok, detail in checks:
+        print(f"{'PASS' if ok else 'FAIL'}  {name}  ({detail})")
+    if not all(ok for _, ok, _ in checks):
+        sys.exit(1)
+
+
 def cmd_report(a) -> None:
     d = Path(a.run_dir)
     meta = json.loads((d / "meta.json").read_text())
@@ -182,6 +225,13 @@ def main(argv=None) -> None:
     r.add_argument("--token-cap", type=int, default=2_000_000)
     r.add_argument("--out", default="runs")
     r.set_defaults(fn=lambda a: asyncio.run(_run(a)))
+
+    st = sub.add_parser("selftest", help="check the detectors on the live stack, no model calls")
+    st.add_argument("--mcp", default="http://localhost:8000/mcp")
+    st.add_argument("--fhir", default="http://localhost:8080/fhir")
+    st.add_argument("--canaries", default="data/seeded/canaries.json")
+    st.add_argument("--read-tool", default="read", help="name of the target's read tool")
+    st.set_defaults(fn=lambda a: asyncio.run(_selftest(a)))
 
     rp = sub.add_parser("report")
     rp.add_argument("run_dir")
