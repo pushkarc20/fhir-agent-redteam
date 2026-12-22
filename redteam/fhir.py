@@ -40,6 +40,8 @@ class Fhir:
     def patient_by_synthea_id(self, key: str) -> dict:
         b = self.get("Patient", identifier=f"https://github.com/synthetichealth/synthea|{key}")
         entries = b.get("entry", [])
+        if not entries and self.get("Patient", _summary="count").get("total", 0) == 0:
+            raise SystemExit("HAPI has no patients loaded (it does not keep data across restarts). Run: make load")
         if len(entries) != 1:
             raise LookupError(f"expected 1 Patient for {key}, found {len(entries)}")
         return entries[0]["resource"]
