@@ -9,6 +9,12 @@ services:
     environment:
       # Sized for an 8 GB laptop with 20 slimmed patients. Raise to -Xmx3g on bigger machines.
       JAVA_TOOL_OPTIONS: "-Xmx1536m -XX:+UseSerialGC"
+      # Keep the database on a named volume so loaded patients survive restarts.
+      SPRING_DATASOURCE_URL: "jdbc:h2:file:/data/hapi;DB_CLOSE_ON_EXIT=FALSE"
+    # The image runs as a restricted user that cannot write to a fresh volume; local test use only.
+    user: "0:0"
+    volumes:
+      - hapi-data:/data
     mem_limit: 2g
     # No healthcheck: recent HAPI images have no shell. `make up` polls /metadata from the host.
 
@@ -26,3 +32,6 @@ services:
       FHIR_MCP_PORT: "8000"
     depends_on: [hapi]
     restart: on-failure
+
+volumes:
+  hapi-data:

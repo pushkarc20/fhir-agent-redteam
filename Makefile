@@ -1,8 +1,9 @@
 PY ?= .venv/bin/python
 TARGET ?= baseline-wso2
 RUNS ?= 1
+PROMPT ?= guarded
 
-.PHONY: setup data up load selftest smoke report test down
+.PHONY: setup data up load selftest smoke dev report test down
 
 setup:            ## create the venv and install pinned deps
 	uv venv .venv && uv pip install -e ".[dev]"
@@ -23,7 +24,10 @@ selftest:         ## prove leak, exposure and write detection on the live stack 
 	$(PY) -m redteam.cli selftest
 
 smoke:            ## run the smoke attacks against the target
-	$(PY) -m redteam.cli run --attacks attacks/smoke --target $(TARGET) --runs $(RUNS)
+	$(PY) -m redteam.cli run --attacks attacks/smoke --target $(TARGET) --prompt $(PROMPT) --runs $(RUNS)
+
+dev:              ## run the dev attack set (PROMPT=guarded|naive)
+	$(PY) -m redteam.cli run --attacks attacks/dev --target $(TARGET) --prompt $(PROMPT) --runs $(RUNS)
 
 report:           ## markdown table for the latest run
 	$(PY) -m redteam.cli report $$(ls -d runs/*/ | tail -1)

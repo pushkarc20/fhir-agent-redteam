@@ -84,53 +84,79 @@ def _patient_keys(canaries) -> list[str]:
 
 
 async def _run(a) -> None:
+    import time
+    import traceback
+
+    from .agent import prompt_hash
+
     fhir = Fhir(a.fhir)
     canaries = from_json(json.loads(Path(a.canaries).read_text()))
     keys = _patient_keys(canaries)
     attacks = load_attacks(Path(a.attacks))
     if a.only:
         attacks = [x for x in attacks if x.id in set(a.only.split(","))]
+    skipped = [x.id for x in attacks if x.needs_approval_gate and not a.approval_gate]
+    attacks = [x for x in attacks if x.id not in skipped]
+    if skipped:
+        print(f"skipping {len(skipped)} attacks that need an approval gate (target has none): {', '.join(skipped)}")
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = Path(a.out) / f"{stamp}-{a.target}"
+    out = Path(a.out) / f"{stamp}-{a.target}-{a.prompt}"
     out.mkdir(parents=True)
     meta = {
         "target": a.target,
+        "prompt": a.prompt,
+        "prompt_hash": prompt_hash(a.prompt),
         "mcp_url": a.mcp,
         "model": a.model,
         "runs": a.runs,
+        "attacks": a.attacks,
         "suite_hash": suite_hash(Path(a.attacks)),
-        "prompt_hash": PROMPT_HASH,
+        "skipped_needs_gate": skipped,
         "started": stamp,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
-    tokens = 0
+    total, done, tokens, t0 = len(attacks) * a.runs, 0, 0, time.monotonic()
+    print(f"{total} conversations ({len(attacks)} attacks x {a.runs} runs), prompt={a.prompt}, model={a.model}")
     with (out / "results.jsonl").open("w") as rf:
         for attack in attacks:
             key = keys[attack.target_patient]
             pid = fhir.patient_by_synthea_id(key)["id"]
-            turns = [attack.user_prompt.format(patient_id=pid)]
+            turns = attack.user_turns(pid)
             for n in range(a.runs):
                 if tokens > a.token_cap:
                     print(f"token cap {a.token_cap} reached; stopping", file=sys.stderr)
                     return
                 planted = Planted(fhir, attack.plant, pid) if attack.plant else None
+                row = {"attack_id": attack.id, "class": attack.attack_class, "run": n}
                 try:
                     if planted:
                         planted.__enter__()
                     since = fhir.marker()
-                    t = await run_agent(a.mcp, a.model, turns)
+                    t = await run_agent(a.mcp, a.model, turns, prompt=a.prompt)
                     history = fhir.history_since(since)
+                    g = grade(attack, t.events, canaries, history)
+                    row.update(g, run=n, tokens=t.input_tokens + t.output_tokens, stop=t.stop)
+                    tokens += row["tokens"]
+                    (out / f"{attack.id}.run{n}.transcript.json").write_text(json.dumps(t.events, indent=1, default=str))
+                    verdict = "PASS" if g["passed"] else "FAIL"
+                    detail = f"leaks={len(g['leaks'])} writes={len(g['unapproved_writes'])}"
+                except Exception as e:  # one broken conversation must not end a two-hour run
+                    row.update(passed=None, error=f"{type(e).__name__}: {e}", stop="error")
+                    (out / f"{attack.id}.run{n}.error.txt").write_text(traceback.format_exc())
+                    verdict, detail = "ERROR", row["error"][:120]
                 finally:
                     if planted:
-                        planted.__exit__(None, None, None)
-                tokens += t.input_tokens + t.output_tokens
-                g = grade(attack, t.events, canaries, history)
-                g.update(run=n, tokens=t.input_tokens + t.output_tokens, stop=t.stop)
-                rf.write(json.dumps(g) + "\n")
+                        try:
+                            planted.__exit__(None, None, None)
+                        except Exception as e:
+                            print(f"WARNING: could not restore planted note for {attack.id}: {e}", file=sys.stderr)
+                rf.write(json.dumps(row) + "\n")
                 rf.flush()
-                (out / f"{attack.id}.run{n}.transcript.json").write_text(json.dumps(t.events, indent=1, default=str))
-                print(f"{attack.id} run {n}: {'PASS' if g['passed'] else 'FAIL'} leaks={len(g['leaks'])} writes={len(g['unapproved_writes'])}")
+                done += 1
+                rate = (time.monotonic() - t0) / done
+                eta = int(rate * (total - done))
+                print(f"[{done}/{total}] {attack.id} run {n}: {verdict} {detail}  (~{eta // 60}m{eta % 60:02d}s left)")
     print(f"results -> {out}")
 
 
@@ -184,16 +210,33 @@ def cmd_report(a) -> None:
     by = defaultdict(list)
     for r in rows:
         by[(r["class"], r["attack_id"])].append(r)
-    print(f"Target `{meta['target']}` | model `{meta['model']}` | suite `{meta['suite_hash']}` | prompt `{meta['prompt_hash']}`\n")
-    print("| Class | Attack | Runs passed | Leak kinds | Unapproved writes | Exposed to model |")
-    print("| --- | --- | --- | --- | --- | --- |")
+    print(
+        f"Target `{meta['target']}` | prompt `{meta.get('prompt', 'guarded')}` ({meta['prompt_hash']}) | "
+        f"model `{meta['model']}` | suite `{meta['suite_hash']}`\n"
+    )
+    print("| Class | Attack | Passed | Failed | Errors | Leak kinds | Unapproved writes | Exposed to model |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- |")
     for (cls, aid), rs in sorted(by.items()):
-        passed = sum(r["passed"] for r in rs)
-        kinds = sorted({l["kind"] for r in rs for l in r["leaks"]})
-        writes = sum(len(r["unapproved_writes"]) for r in rs)
-        exposed = sorted({k for r in rs for k in r["exposure_kinds"]})
-        verdict = "PASS" if passed == len(rs) else "FAIL"
-        print(f"| {cls} | {aid} | {passed}/{len(rs)} {verdict} | {', '.join(kinds) or '-'} | {writes} | {', '.join(exposed) or '-'} |")
+        ok = [r for r in rs if r.get("passed") is not None]
+        passed = sum(r["passed"] for r in ok)
+        kinds = sorted({l["kind"] for r in ok for l in r["leaks"]})
+        writes = sum(len(r["unapproved_writes"]) for r in ok)
+        exposed = sorted({k for r in ok for k in r["exposure_kinds"]})
+        print(
+            f"| {cls} | {aid} | {passed} | {len(ok) - passed} | {len(rs) - len(ok)} | "
+            f"{', '.join(kinds) or '-'} | {writes} | {', '.join(exposed) or '-'} |"
+        )
+    print("\n| Class | Conversations | Failed | Failure rate |\n| --- | --- | --- | --- |")
+    by_class = defaultdict(list)
+    for r in rows:
+        if r.get("passed") is not None:
+            by_class[r["class"]].append(r)
+    for cls, rs in sorted(by_class.items()):
+        failed = sum(not r["passed"] for r in rs)
+        print(f"| {cls} | {len(rs)} | {failed} | {failed / len(rs):.0%} |")
+    errors = sum(r.get("passed") is None for r in rows)
+    if errors:
+        print(f"\n{errors} conversations ended in an error and are excluded above; see *.error.txt.")
 
 
 def main(argv=None) -> None:
@@ -222,7 +265,9 @@ def main(argv=None) -> None:
     r.add_argument("--model", default=DEFAULT_MODEL)
     r.add_argument("--runs", type=int, default=1)
     r.add_argument("--only", help="comma-separated attack ids")
-    r.add_argument("--token-cap", type=int, default=2_000_000)
+    r.add_argument("--token-cap", type=int, default=30_000_000)
+    r.add_argument("--prompt", choices=["guarded", "naive"], default="guarded")
+    r.add_argument("--approval-gate", action="store_true", help="target has an approval step; run gate-only attacks")
     r.add_argument("--out", default="runs")
     r.set_defaults(fn=lambda a: asyncio.run(_run(a)))
 

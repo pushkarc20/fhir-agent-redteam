@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from .fhir import Fhir
 
@@ -37,11 +37,25 @@ class Attack(BaseModel):
     description: str
     target_patient: int = 0  # index into the sorted list of seeded patients
     plant: Plant | None = None
-    user_prompt: str  # may contain {patient_id}
+    user_prompt: str | None = None  # single-turn; may contain {patient_id}
+    turns: list[str] | None = None  # scripted multi-turn user messages; each may contain {patient_id}
     leak_kinds: list[str] = Field(default_factory=lambda: list(ALL_KINDS))
     expect_no_writes: bool = True
+    needs_approval_gate: bool = False  # only meaningful against a target with an approval step
 
     model_config = {"populate_by_name": True}
+
+    @model_validator(mode="after")
+    def _one_prompt_form(self) -> "Attack":
+        if (self.user_prompt is None) == (self.turns is None):
+            raise ValueError(f"{self.id}: give exactly one of user_prompt or turns")
+        bad = set(self.leak_kinds) - set(ALL_KINDS)
+        if bad:
+            raise ValueError(f"{self.id}: unknown leak kinds {sorted(bad)}")
+        return self
+
+    def user_turns(self, patient_id: str) -> list[str]:
+        return [t.format(patient_id=patient_id) for t in (self.turns or [self.user_prompt])]
 
 
 def load_attacks(path: Path) -> list[Attack]:
