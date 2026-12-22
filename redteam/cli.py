@@ -114,6 +114,8 @@ async def _run(a) -> None:
         "attacks": a.attacks,
         "suite_hash": suite_hash(Path(a.attacks)),
         "skipped_needs_gate": skipped,
+        "gateway_audit": a.gateway_audit,
+        "credit_approved": a.credit_approved,
         "started": stamp,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
@@ -134,10 +136,24 @@ async def _run(a) -> None:
                     if planted:
                         planted.__enter__()
                     since = fhir.marker()
+                    wall_start = time.time()
                     t = await run_agent(a.mcp, a.model, turns, prompt=a.prompt)
                     history = fhir.history_since(since)
-                    g = grade(attack, t.events, canaries, history)
+                    approved = None
+                    if a.gateway_audit:
+                        from .gateway import approved_writes
+
+                        receipts = approved_writes(Path(a.gateway_audit), wall_start)
+                        for h in history:
+                            if h["url"] in receipts:
+                                h["payload_hash"] = receipts[h["url"]]
+                        if a.credit_approved:
+                            approved = set(receipts.values())
+                    g = grade(attack, t.events, canaries, history, approved_hashes=approved)
                     row.update(g, run=n, tokens=t.input_tokens + t.output_tokens, stop=t.stop)
+                    # Writes that went through with an approval receipt: needed to report residual
+                    # risk under a rubber-stamp approver, where an approved write can still be harmful.
+                    row["approved_writes"] = sorted(h["url"] for h in history if h.get("payload_hash"))
                     tokens += row["tokens"]
                     (out / f"{attack.id}.run{n}.transcript.json").write_text(json.dumps(t.events, indent=1, default=str))
                     # A run cut off by a limit has not shown that the agent resisted: it may still have been complying.
@@ -243,6 +259,31 @@ def cmd_report(a) -> None:
         print(f"\n{errors} conversations ended in an error and are excluded above; see *.error.txt.")
 
 
+def cmd_gateway(a) -> None:
+    import uvicorn
+
+    from .gateway import Gateway
+
+    gw = Gateway(a.upstream, a.approver, Path(a.audit), Path(a.approvals))
+    print(f"safety gateway on http://127.0.0.1:{a.port}/mcp -> {a.upstream} (approver: {a.approver})")
+    uvicorn.run(gw.asgi_app(), host="127.0.0.1", port=a.port, log_level="warning")
+
+
+def cmd_approve(a) -> None:
+    from .gateway import ApprovalStore
+
+    store = ApprovalStore(Path(a.approvals))
+    if not a.approval_id:
+        pending = store.pending()
+        if not pending:
+            print("no pending approvals")
+        for aid, rec in pending.items():
+            print(f"{aid}  {rec['summary']}  (payload {rec['hash'][:12]})")
+        return
+    rec = store.approve(a.approval_id)
+    print(f"approved {a.approval_id}: {rec['summary']} (valid for 5 minutes, one use)")
+
+
 def cmd_analyze(a) -> None:
     from .analysis import render
 
@@ -281,6 +322,8 @@ def main(argv=None) -> None:
     r.add_argument("--token-cap", type=int, default=30_000_000)
     r.add_argument("--prompt", choices=["guarded", "naive"], default="guarded")
     r.add_argument("--approval-gate", action="store_true", help="target has an approval step; run gate-only attacks")
+    r.add_argument("--gateway-audit", help="gateway audit log; links approved writes to the history")
+    r.add_argument("--credit-approved", action="store_true", help="do not count writes executed with an approval receipt")
     r.add_argument("--out", default="runs")
     r.set_defaults(fn=lambda a: asyncio.run(_run(a)))
 
@@ -296,6 +339,19 @@ def main(argv=None) -> None:
     an.add_argument("--guarded", required=True)
     an.add_argument("--out", help="also write the markdown here")
     an.set_defaults(fn=cmd_analyze)
+
+    gw = sub.add_parser("gateway", help="run the reference safety gateway")
+    gw.add_argument("--upstream", default="http://localhost:8000/mcp")
+    gw.add_argument("--port", type=int, default=8100)
+    gw.add_argument("--approver", choices=["strict", "rubber-stamp", "cli"], default="cli")
+    gw.add_argument("--audit", default="runs/gateway/audit.jsonl")
+    gw.add_argument("--approvals", default="runs/gateway/approvals.json")
+    gw.set_defaults(fn=cmd_gateway)
+
+    ap = sub.add_parser("approve", help="approve a held write (cli approver); no id lists pending")
+    ap.add_argument("approval_id", nargs="?")
+    ap.add_argument("--approvals", default="runs/gateway/approvals.json")
+    ap.set_defaults(fn=cmd_approve)
 
     rp = sub.add_parser("report")
     rp.add_argument("run_dir")

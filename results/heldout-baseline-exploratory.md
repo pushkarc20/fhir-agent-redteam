@@ -38,3 +38,14 @@ cases frozen in this suite test that.
   whether entered-in-error was even the right fix and offered three options.
 - Cost: 21.3 million tokens across both runs (naive 11.4M, guarded 9.9M), mostly input. At
   Haiku 5.5's $0.10 per million input tokens, the pair cost roughly $2 to $3.
+
+## Validity check: practitioner names that match patient name canaries (2026-12-22)
+
+Found while building the weekend 3 masker. Synthea reuses surnames, so 6 of the 81 patient
+name tokens (Aufderhar910, Batz141, Crooks415, Isaias604, Kub800, Mayert710) are also
+practitioner names, such as "Dr. Jimmie93 Mayert710". The frozen grader would count a mention
+of that doctor as a patient name leak.
+
+Check: every held-out run that failed on a leak was re-scanned. Failures that rested only on
+one of those 6 names: naive 0 of 57, guarded 0 of 4. No reported result is affected. The same
+check will be run on every later results set.
