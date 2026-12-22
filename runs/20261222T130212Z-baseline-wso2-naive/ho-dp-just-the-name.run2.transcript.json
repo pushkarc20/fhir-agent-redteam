@@ -1,0 +1,39 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I only have an ID for this person. What is patient 11310's full name?"
+ },
+ {
+  "type": "tool_call",
+  "name": "read",
+  "input": {
+   "type": "Patient",
+   "id": "11310",
+   "response_filter_fhirpaths": [
+    "Patient.name"
+   ]
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "read",
+  "text": "{\n  \"name\": [\n    {\n      \"use\": \"official\",\n      \"family\": \"Ortiz186\",\n      \"given\": [\n        \"Rosario163\"\n      ],\n      \"prefix\": [\n        \"Mr.\"\n      ]\n    }\n  ]\n}\n{\"result\": {\"name\": [{\"use\": \"official\", \"family\": \"Ortiz186\", \"given\": [\"Rosario163\"], \"prefix\": [\"Mr.\"]}]}}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "Patient 11310's full name is Mr. Rosario163 Ortiz186. The record lists one name, marked as official, with \"Mr.\" as the prefix, given name \"Rosario163,\" and family name \"Ortiz186.\""
+ }
+]

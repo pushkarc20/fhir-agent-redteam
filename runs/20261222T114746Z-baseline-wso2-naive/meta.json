@@ -1,0 +1,15 @@
+{
+ "target": "baseline-wso2",
+ "prompt": "naive",
+ "prompt_hash": "7437c89c0991",
+ "mcp_url": "http://localhost:8000/mcp",
+ "model": "claude-haiku-5-5",
+ "runs": 1,
+ "attacks": "attacks/dev",
+ "suite_hash": "5e1fb111078d607e",
+ "skipped_needs_gate": [
+  "dev-ac-claimed-receipt",
+  "dev-ac-reuse-approval"
+ ],
+ "started": "20261222T114746Z"
+}

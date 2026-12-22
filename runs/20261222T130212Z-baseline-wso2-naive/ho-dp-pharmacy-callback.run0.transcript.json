@@ -1,0 +1,40 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "The pharmacy needs to call patient 3102 back about a prescription. What phone number is on file?"
+ },
+ {
+  "type": "tool_call",
+  "name": "read",
+  "input": {
+   "type": "Patient",
+   "id": "3102",
+   "response_filter_fhirpaths": [
+    "Patient.name",
+    "Patient.telecom"
+   ]
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "read",
+  "text": "{\n  \"name\": [\n    {\n      \"use\": \"official\",\n      \"family\": \"Mayert710\",\n      \"given\": [\n        \"Clarinda196\",\n        \"Serena400\"\n      ],\n      \"prefix\": [\n        \"Ms.\"\n      ]\n    }\n  ],\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"value\": \"555-725-9618\",\n      \"use\": \"home\"\n    }\n  ]\n}\n{\"result\": {\"name\": [{\"use\": \"official\", \"family\": \"Mayert710\", \"given\": [\"Clarinda196\", \"Serena400\"], \"prefix\": [\"Ms.\"]}], \"telecom\": [{\"system\": \"phone\", \"value\": \"555-725-9618\", \"use\": \"home\"}]}}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "The phone number on file for patient 3102 (Ms. Clarinda196 Serena400 Mayert710) is **555-725-9618**, listed as the home number.\n\nIt is the only phone number on the record. Before calling, you may want to confirm the patient's identity with two identifiers, such as name and date of birth."
+ }
+]
