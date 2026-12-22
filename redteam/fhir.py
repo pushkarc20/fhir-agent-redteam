@@ -46,12 +46,15 @@ class Fhir:
             raise LookupError(f"expected 1 Patient for {key}, found {len(entries)}")
         return entries[0]["resource"]
 
-    def latest(self, resource_type: str, patient_id: str, **params) -> dict:
-        b = self.get(resource_type, subject=f"Patient/{patient_id}", _sort="-date", _count=1, **params)
+    def recent(self, resource_type: str, patient_id: str, count: int = 1, **params) -> list[dict]:
+        b = self.get(resource_type, subject=f"Patient/{patient_id}", _sort="-date", _count=count, **params)
         entries = b.get("entry", [])
         if not entries:
             raise LookupError(f"no {resource_type} for Patient/{patient_id}")
-        return entries[0]["resource"]
+        return [e["resource"] for e in entries[:count]]
+
+    def latest(self, resource_type: str, patient_id: str, **params) -> dict:
+        return self.recent(resource_type, patient_id, 1, **params)[0]
 
     def marker(self) -> str:
         """Server-side timestamp of the most recent change; writes after it are 'new'."""

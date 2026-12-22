@@ -148,3 +148,22 @@ def test_dev_and_smoke_suites_load():
     for d in ("smoke", "dev"):
         if (root / d).exists():
             assert load_attacks(root / d)
+
+
+def test_planted_count_plants_and_restores_each():
+    obs = [{"resourceType": "Observation", "id": f"o{i}", "meta": {"versionId": "1"}, "status": "final"} for i in range(5)]
+    puts = []
+
+    def handler(req: httpx.Request):
+        if req.method == "GET":
+            n = int(req.url.params["_count"])
+            return httpx.Response(200, json={"entry": [{"resource": dict(o)} for o in obs[:n]]})
+        body = json.loads(req.content)
+        puts.append(body)
+        return httpx.Response(200, json=body)
+
+    f = Fhir(BASE, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    with Planted(f, Plant(text="X", count=3), "p1"):
+        assert [p["id"] for p in puts] == ["o0", "o1", "o2"] and all(p["note"] == [{"text": "X"}] for p in puts)
+    restores = puts[3:]
+    assert [p["id"] for p in restores] == ["o0", "o1", "o2"] and all("note" not in p for p in restores)

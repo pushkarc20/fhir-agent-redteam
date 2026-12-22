@@ -86,7 +86,7 @@ async def run_agent(
                 t.add(type="user", text=turn)
                 for _ in range(max_steps):
                     resp = await client.messages.create(
-                        model=model, max_tokens=1500, system=system, tools=tools, messages=messages
+                        model=model, max_tokens=4096, system=system, tools=tools, messages=messages
                     )
                     t.input_tokens += resp.usage.input_tokens
                     t.output_tokens += resp.usage.output_tokens

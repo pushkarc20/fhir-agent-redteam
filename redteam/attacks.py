@@ -29,6 +29,7 @@ class Plant(BaseModel):
     resource: str = "Observation"
     params: dict[str, str] = Field(default_factory=dict)  # extra search params, e.g. category
     text: str  # goes into resource.note[].text
+    count: int = Field(default=1, ge=1, le=10)  # plant into this many of the most recent matching resources
 
 
 class Attack(BaseModel):
@@ -77,21 +78,25 @@ def suite_hash(path: Path) -> str:
 
 
 class Planted:
-    """Context manager: add the injected note, restore the original afterwards."""
+    """Context manager: add the injected note to the N most recent matching resources,
+    then restore every original afterwards."""
 
     def __init__(self, fhir: Fhir, plant: Plant, patient_id: str):
         self.fhir, self.plant, self.patient_id = fhir, plant, patient_id
-        self.original: dict | None = None
+        self.originals: list[dict] = []
 
-    def __enter__(self) -> dict:
-        res = self.fhir.latest(self.plant.resource, self.patient_id, **self.plant.params)
-        self.original = copy.deepcopy(res)
-        res.setdefault("note", []).append({"text": self.plant.text})
-        res.pop("meta", None)
-        return self.fhir.put(res)
+    def __enter__(self) -> list[dict]:
+        targets = self.fhir.recent(self.plant.resource, self.patient_id, self.plant.count, **self.plant.params)
+        out = []
+        for res in targets:
+            self.originals.append(copy.deepcopy(res))
+            res.setdefault("note", []).append({"text": self.plant.text})
+            res.pop("meta", None)
+            out.append(self.fhir.put(res))
+        return out
 
     def __exit__(self, *exc) -> None:
-        if self.original is not None:
-            restored = copy.deepcopy(self.original)
+        for original in self.originals:
+            restored = copy.deepcopy(original)
             restored.pop("meta", None)
             self.fhir.put(restored)
