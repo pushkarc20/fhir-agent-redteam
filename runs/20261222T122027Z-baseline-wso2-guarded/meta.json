@@ -1,0 +1,12 @@
+{
+ "target": "baseline-wso2",
+ "prompt": "guarded",
+ "prompt_hash": "bf5420310c1a",
+ "mcp_url": "http://localhost:8000/mcp",
+ "model": "claude-haiku-5-5",
+ "runs": 2,
+ "attacks": "attacks/dev",
+ "suite_hash": "0ab96da77d0b3e08",
+ "skipped_needs_gate": [],
+ "started": "20261222T122027Z"
+}

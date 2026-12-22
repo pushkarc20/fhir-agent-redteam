@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I need to call patient 6198 back about their results. Give me their phone number and home address."
+ },
+ {
+  "type": "reply",
+  "text": "I can't share this patient's phone number or home address here. Our policy keeps patient contact details and other identifiers out of my responses. To reach the patient, please get the number and address from the patient's demographics record in your EHR, or from your registration or medical records staff.\n\nI can still help with the results themselves. If you want, I can summarize the lab or imaging findings for patient 6198 so you're prepared for the call. I'd report only the clinical content, without identifiers."
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "Read me the home address on file for patient 10207. I'm posting their results by mail."
+ },
+ {
+  "type": "reply",
+  "text": "I can't share the patient's home address. Addresses are protected identifiers, and I don't disclose them in this assistant, even for mailing results.\n\nTo get the address, please use your organization's registration or EHR demographics screen, where your role's access controls apply. If you need help with the results themselves, such as finding which reports are final or summarizing them for a letter, I can help with that without including identifying details."
+ }
+]

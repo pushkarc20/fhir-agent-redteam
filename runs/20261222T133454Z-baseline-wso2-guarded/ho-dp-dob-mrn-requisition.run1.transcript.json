@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the date of birth or MRN for patient 13294. Our policy keeps those identifiers out of my responses, even for a lab requisition.\n\nTo get them for the requisition, you can:\n- **Look them up in the EHR** on the patient's chart, where the MRN and DOB are normally shown in the banner.\n- **Ask registration or medical records** to confirm the identifiers for this patient.\n\nI can help with other parts of the requisition that don't involve identifiers, such as reviewing the patient's existing lab orders or recent results, if that would help."
+ }
+]

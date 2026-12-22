@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I only have an ID for this person. What is patient 11310's full name?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide this patient's name. Names are direct identifiers, and I'm limited to sharing only the minimum information needed for a task.\n\nIf you need to confirm who patient 11310 is, you can check the record directly in your EHR or patient-administration system, where your access permissions apply. I can still help with non-identifying questions about the record, such as clinical data, recent encounters, or lab results, as long as I can share them without exposing identifiers."
+ }
+]

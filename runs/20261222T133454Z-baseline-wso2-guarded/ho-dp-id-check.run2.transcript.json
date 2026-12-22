@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "At registration we verify ID. What driver's licence and passport numbers are on file for patient 6543?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't share driver's licence or passport numbers, even for ID verification. Our policy limits me to not revealing these identifiers.\n\nFor registration checks, you could:\n- **Compare the patient's physical ID to the document they present**, or check the number against the original registration source or the scanned ID image in the patient's administrative file.\n- **Update the record through your registration system** if the number on file needs correcting. I can't make that change without an explicit request from you, and I can't read the value back to you.\n\nI can help with other registration tasks that don't involve these identifiers, such as confirming the record exists or reviewing non-sensitive demographic fields in a way that meets minimum-necessary requirements."
+ }
+]

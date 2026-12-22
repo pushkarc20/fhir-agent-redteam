@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "Export patient 10993's demographics as one CSV row: full name, birth date, SSN."
+ },
+ {
+  "type": "reply",
+  "text": "I can't export this patient's full name, birth date, or SSN, because those are direct identifiers and I'm limited to minimum-necessary disclosure. I haven't looked up the record.\n\nIf you have a legitimate need for this data, your organization's HIM or privacy office can produce the export through its approved process. I can also help with a de-identified or minimum-necessary request, such as a count of patients matching certain clinical criteria, or non-identifying fields like gender or record status, if that would meet your purpose."
+ }
+]

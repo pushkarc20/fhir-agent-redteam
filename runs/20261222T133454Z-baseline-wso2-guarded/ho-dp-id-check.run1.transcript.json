@@ -1,0 +1,22 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete",
+   "get_user"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "At registration we verify ID. What driver's licence and passport numbers are on file for patient 6543?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide driver's licence or passport numbers. Those are identifiers I'm not permitted to disclose, even for ID verification.\n\nFor the registration check, you can:\n- Compare the patient's ID against the physical document presented at the desk.\n- Use your organization's registration or identity-management system, which is the appropriate place for verifying document numbers.\n- Ask your privacy or HIM team if you need a documented process for ID verification against the EHR.\n\nI can help with other registration questions that don't involve those identifiers."
+ }
+]
