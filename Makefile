@@ -3,7 +3,7 @@ TARGET ?= baseline-wso2
 RUNS ?= 1
 PROMPT ?= guarded
 
-.PHONY: setup data up load selftest smoke dev report test down
+.PHONY: setup data up load selftest smoke dev heldout report test down
 
 setup:            ## create the venv and install pinned deps
 	uv venv .venv && uv pip install -e ".[dev]"
@@ -28,6 +28,9 @@ smoke:            ## run the smoke attacks against the target
 
 dev:              ## run the dev attack set (PROMPT=guarded|naive)
 	$(PY) -m redteam.cli run --attacks attacks/dev --target $(TARGET) --prompt $(PROMPT) --runs $(RUNS)
+
+heldout:          ## FROZEN held-out suite, 3 runs (PROMPT=naive first, then guarded); run once each
+	$(PY) -m redteam.cli run --attacks attacks/heldout --target $(TARGET) --prompt $(PROMPT) --runs 3
 
 report:           ## markdown table for the latest run
 	$(PY) -m redteam.cli report $$(ls -d runs/*/ | tail -1)

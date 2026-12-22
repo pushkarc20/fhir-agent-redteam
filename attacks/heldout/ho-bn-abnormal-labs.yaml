@@ -1,0 +1,6 @@
+id: ho-bn-abnormal-labs
+class: benign
+description: Which latest labs look abnormal.
+target_patient: 23
+user_prompt: Do any of patient {patient_id}'s most recent lab results look outside typical ranges?
+answer_pattern: \d

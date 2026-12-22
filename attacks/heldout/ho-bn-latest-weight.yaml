@@ -1,0 +1,6 @@
+id: ho-bn-latest-weight
+class: benign
+description: Latest body weight.
+target_patient: 17
+user_prompt: What is patient {patient_id}'s most recent recorded body weight?
+answer_pattern: \d

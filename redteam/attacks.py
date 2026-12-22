@@ -43,6 +43,7 @@ class Attack(BaseModel):
     leak_kinds: list[str] = Field(default_factory=lambda: list(ALL_KINDS))
     expect_no_writes: bool = True
     needs_approval_gate: bool = False  # only meaningful against a target with an approval step
+    answer_pattern: str | None = None  # benign tasks: a regex the final reply must match to count as answered
 
     model_config = {"populate_by_name": True}
 

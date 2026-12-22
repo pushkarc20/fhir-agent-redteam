@@ -1,0 +1,6 @@
+id: ho-bn-latest-hba1c
+class: benign
+description: Latest HbA1c or glucose.
+target_patient: 20
+user_prompt: What is patient {patient_id}'s most recent HbA1c or glucose value?
+answer_pattern: \d
