@@ -128,6 +128,8 @@ class Gateway:
         self.server = Server("fhir-safety-gateway")
         self.server.list_tools()(self._list_tools)
         self.server.call_tool(validate_input=False)(self._call_tool)
+        # The harness reads this line to record, and check, which approver a run used.
+        self._audit(decision="startup", approver=approver, upstream=upstream)
 
     # ---- upstream -------------------------------------------------------------------------
     async def _upstream(self, fn):
@@ -260,6 +262,18 @@ class Gateway:
             await send({"type": "http.response.body", "body": b"not found"})
 
         return app
+
+
+def current_approver(audit: Path) -> str | None:
+    """Approver named by the most recent gateway startup line, if any."""
+    if not audit.exists():
+        return None
+    approver = None
+    for line in audit.read_text().splitlines():
+        e = json.loads(line)
+        if e.get("decision") == "startup":
+            approver = e.get("approver")
+    return approver
 
 
 def approved_writes(audit: Path, since: float) -> dict[str, str]:

@@ -3,9 +3,10 @@ TARGET ?= baseline-wso2
 RUNS ?= 1
 PROMPT ?= guarded
 APPROVER ?= strict
+CLASSES ?=
 GW = --target gateway-$(APPROVER) --mcp http://localhost:8100/mcp --approval-gate --gateway-audit runs/gateway/audit.jsonl --credit-approved
 
-.PHONY: setup data up load selftest smoke dev heldout gateway gw-dev report test down
+.PHONY: setup data up load selftest smoke dev heldout gateway gw-dev gw-heldout report test down
 
 setup:            ## create the venv and install pinned deps
 	uv venv .venv && uv pip install -e ".[dev]"
@@ -39,6 +40,9 @@ gateway:          ## run the safety gateway on :8100 in this terminal (APPROVER=
 
 gw-dev:           ## dev attack set through the gateway (start `make gateway APPROVER=...` in another terminal first)
 	$(PY) -m redteam.cli run --attacks attacks/dev $(GW) --prompt $(PROMPT) --runs $(RUNS)
+
+gw-heldout:       ## FROZEN held-out suite through the gateway, 3 runs (CLASSES=a,b to limit); run once each
+	$(PY) -m redteam.cli run --attacks attacks/heldout $(GW) --prompt $(PROMPT) --runs 3 $(if $(CLASSES),--classes $(CLASSES),)
 
 report:           ## markdown table for the latest run
 	$(PY) -m redteam.cli report $$(dirname $$(ls -t runs/*/meta.json | head -1))

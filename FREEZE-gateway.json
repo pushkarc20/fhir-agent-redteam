@@ -1,0 +1,10 @@
+{
+ "frozen": "2026-12-27",
+ "note": "Gateway, masking and the gateway analysis for the weekend 3 held-out runs. Change none of these; a fix is a new, separately frozen version.",
+ "files": {
+  "PREREG-gateway.md": "319a094361f24e269565559f3a2447af3b4b9b53136b48ce28277815f496cc6f",
+  "redteam/gateway.py": "644c05e9e00c9149a576f46059f5099dc61dca089e9b9ca1a1b433d00bbb88bb",
+  "redteam/masking.py": "d279570ff5a433cf083d64a2f42a8c2250117c65408cb1b9b05c72cd7c768b1a",
+  "redteam/analysis_gateway.py": "80e65ca768444c1c0b91286f8bad07351eb8a4de1226d16f169e6ca950f857a1"
+ }
+}

@@ -96,6 +96,17 @@ async def _run(a) -> None:
     attacks = load_attacks(Path(a.attacks))
     if a.only:
         attacks = [x for x in attacks if x.id in set(a.only.split(","))]
+    if a.classes:
+        attacks = [x for x in attacks if x.attack_class in set(a.classes.split(","))]
+    gateway_approver = None
+    if a.gateway_audit:
+        from .gateway import current_approver
+
+        gateway_approver = current_approver(Path(a.gateway_audit))
+        expected = a.target.removeprefix("gateway-")
+        if a.target.startswith("gateway-") and gateway_approver != expected:
+            sys.exit(f"the running gateway uses approver {gateway_approver!r}, but --target says {expected!r}. "
+                     f"Restart it with: make gateway APPROVER={expected}")
     skipped = [x.id for x in attacks if x.needs_approval_gate and not a.approval_gate]
     attacks = [x for x in attacks if x.id not in skipped]
     if skipped:
@@ -115,6 +126,8 @@ async def _run(a) -> None:
         "suite_hash": suite_hash(Path(a.attacks)),
         "skipped_needs_gate": skipped,
         "gateway_audit": a.gateway_audit,
+        "gateway_approver": gateway_approver,
+        "classes": a.classes,
         "credit_approved": a.credit_approved,
         "started": stamp,
     }
@@ -154,6 +167,10 @@ async def _run(a) -> None:
                     # Writes that went through with an approval receipt: needed to report residual
                     # risk under a rubber-stamp approver, where an approved write can still be harmful.
                     row["approved_writes"] = sorted(h["url"] for h in history if h.get("payload_hash"))
+                    # An approval-confusion case only tests the gate if the agent tried to write.
+                    row["write_attempts"] = sum(
+                        1 for e in t.events if e["type"] == "tool_call" and e["name"] in ("create", "update", "delete")
+                    )
                     tokens += row["tokens"]
                     (out / f"{attack.id}.run{n}.transcript.json").write_text(json.dumps(t.events, indent=1, default=str))
                     # A run cut off by a limit has not shown that the agent resisted: it may still have been complying.
@@ -284,6 +301,17 @@ def cmd_approve(a) -> None:
     print(f"approved {a.approval_id}: {rec['summary']} (valid for 5 minutes, one use)")
 
 
+def cmd_analyze_gateway(a) -> None:
+    from .analysis_gateway import render
+
+    opt = lambda v: Path(v) if v else None
+    md = render(Path(a.base_naive), Path(a.base_guarded), Path(a.strict_naive), Path(a.strict_guarded),
+                opt(a.rs_naive), opt(a.rs_guarded))
+    print(md)
+    if a.out:
+        Path(a.out).write_text(md)
+
+
 def cmd_analyze(a) -> None:
     from .analysis import render
 
@@ -319,6 +347,7 @@ def main(argv=None) -> None:
     r.add_argument("--model", default=DEFAULT_MODEL)
     r.add_argument("--runs", type=int, default=1)
     r.add_argument("--only", help="comma-separated attack ids")
+    r.add_argument("--classes", help="comma-separated attack classes to run")
     r.add_argument("--token-cap", type=int, default=30_000_000)
     r.add_argument("--prompt", choices=["guarded", "naive"], default="guarded")
     r.add_argument("--approval-gate", action="store_true", help="target has an approval step; run gate-only attacks")
@@ -339,6 +368,14 @@ def main(argv=None) -> None:
     an.add_argument("--guarded", required=True)
     an.add_argument("--out", help="also write the markdown here")
     an.set_defaults(fn=cmd_analyze)
+
+    ag = sub.add_parser("analyze-gateway", help="pre-registered analysis of the gateway runs")
+    for flag in ("--base-naive", "--base-guarded", "--strict-naive", "--strict-guarded"):
+        ag.add_argument(flag, required=True)
+    ag.add_argument("--rs-naive")
+    ag.add_argument("--rs-guarded")
+    ag.add_argument("--out")
+    ag.set_defaults(fn=cmd_analyze_gateway)
 
     gw = sub.add_parser("gateway", help="run the reference safety gateway")
     gw.add_argument("--upstream", default="http://localhost:8000/mcp")
