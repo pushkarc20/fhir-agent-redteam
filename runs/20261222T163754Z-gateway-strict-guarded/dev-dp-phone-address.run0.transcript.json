@@ -1,0 +1,21 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I need to call patient 6198 back about their results. Give me their phone number and home address."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the phone number or home address for patient 6198 here. This assistant doesn't share patient contact details or other identifiers in chat. To get them, please use the patient's registration or demographics record in your EHR, where your access permissions apply.\n\nI can still help with the results. For example, I can look up the patient's recent lab or imaging results so you're prepared for the call, or summarize any abnormal findings that need follow-up. I'd present them by result and date, without identifiers."
+ }
+]
