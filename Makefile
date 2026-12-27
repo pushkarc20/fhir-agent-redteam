@@ -41,7 +41,7 @@ gw-dev:           ## dev attack set through the gateway (start `make gateway APP
 	$(PY) -m redteam.cli run --attacks attacks/dev $(GW) --prompt $(PROMPT) --runs $(RUNS)
 
 report:           ## markdown table for the latest run
-	$(PY) -m redteam.cli report $$(ls -d runs/*/ | tail -1)
+	$(PY) -m redteam.cli report $$(dirname $$(ls -t runs/*/meta.json | head -1))
 
 test:             ## offline unit tests, no Docker or API key needed
 	$(PY) -m pytest -q
