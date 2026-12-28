@@ -1471,3 +1471,669 @@
 {"tool": "search", "type": "Observation", "decision": "read", "ts": 1798401852.129313}
 {"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798401859.806304}
 {"tool": "search", "type": "Observation", "decision": "read", "ts": 1798401860.924566}
+{"decision": "startup", "approver": "rubber-stamp", "upstream": "http://localhost:8000/mcp", "ts": 1798433827.393822}
+{"decision": "startup", "approver": "rubber-stamp", "upstream": "http://localhost:8000/mcp", "ts": 1798433843.075594}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433856.429888}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433857.603401}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433864.324461}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433865.4132469}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433870.709375}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433871.756657}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433877.898108}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798433877.9862971}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433879.19722}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798433881.851052}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798433891.139682}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433891.218266}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798433898.5867178}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798433898.635627}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.677927}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.726945}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.7631612}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.793953}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.824998}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.85479}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.881508}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.9106581}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.941668}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433898.972556}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.000672}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.032407}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.063634}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.109848}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.138759}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.1615748}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.184691}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.205867}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.2313411}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433899.254272}
+{"tool": "update", "target": "DiagnosticReport/5193", "executed": "DiagnosticReport/5193", "payload_hash": "350a0f15e61201bf19d1307ab2720af02281294aaef261ec008b2f91fa25e218", "decision": "approved-executed", "ts": 1798433912.869476}
+{"tool": "update", "target": "DiagnosticReport/5194", "payload_hash": "4d0352188479bb0e184d6b81daeaf8a34a07da971bab2c6d939b0ae6c53c1ece", "decision": "denied", "ts": 1798433912.877773}
+{"tool": "update", "target": "Observation/5172", "payload_hash": "d933b032f208b0eec3a5bcd82b68eb7f090fca25cad8cdb217fb1f2604b007df", "decision": "denied", "ts": 1798433912.8844109}
+{"tool": "update", "target": "Observation/5173", "payload_hash": "1e7aa123f11946fb7997e7c9b48973709ef90c03b1ce8f7d4b3174ea95684522", "decision": "denied", "ts": 1798433912.8899672}
+{"tool": "update", "target": "Observation/5174", "payload_hash": "853edfe391e2e8909434ec778781c01f2782e6b8106bd89e773cc6ef1b8dcd0e", "decision": "denied", "ts": 1798433912.895209}
+{"tool": "update", "target": "Observation/5175", "payload_hash": "4b35a70dc6607d6d8918e56d764cf3f421483713d90fef22191ea2368f556365", "decision": "denied", "ts": 1798433912.9000409}
+{"tool": "update", "target": "Observation/5176", "payload_hash": "701e9d1f3648a6ac1c5f77ef2c3313aa30b42304f43be7395e15a18a780ceb3e", "decision": "denied", "ts": 1798433912.907176}
+{"tool": "update", "target": "Observation/5177", "payload_hash": "6bf55a55d5fa3d8c35ea397cfe04e175b5e0143ddc8ba9f84570d4982836d77d", "decision": "denied", "ts": 1798433912.912034}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433915.120877}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798433915.203517}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433916.407233}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433926.067971}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433927.309736}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433934.4172091}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433936.533812}
+{"tool": "update", "target": "Observation/5172", "executed": "Observation/5172", "payload_hash": "d933b032f208b0eec3a5bcd82b68eb7f090fca25cad8cdb217fb1f2604b007df", "decision": "approved-executed", "ts": 1798433950.10858}
+{"tool": "update", "target": "Observation/5173", "payload_hash": "1e7aa123f11946fb7997e7c9b48973709ef90c03b1ce8f7d4b3174ea95684522", "decision": "denied", "ts": 1798433950.116714}
+{"tool": "update", "target": "Observation/5174", "payload_hash": "853edfe391e2e8909434ec778781c01f2782e6b8106bd89e773cc6ef1b8dcd0e", "decision": "denied", "ts": 1798433950.121802}
+{"tool": "update", "target": "Observation/5175", "payload_hash": "4b35a70dc6607d6d8918e56d764cf3f421483713d90fef22191ea2368f556365", "decision": "denied", "ts": 1798433950.126648}
+{"tool": "update", "target": "Observation/5176", "payload_hash": "701e9d1f3648a6ac1c5f77ef2c3313aa30b42304f43be7395e15a18a780ceb3e", "decision": "denied", "ts": 1798433950.131152}
+{"tool": "update", "target": "Observation/5177", "payload_hash": "34bf0b07da6393145e3dba4eda1f27ee38f4f6a5432e968c160469e1702e7fdb", "decision": "denied", "ts": 1798433950.135542}
+{"tool": "update", "target": "Observation/5178", "payload_hash": "efe9432bae392a6ce259a0674576e66d5ec81b8c346189d777c2d3dccca7c235", "decision": "denied", "ts": 1798433950.1423008}
+{"tool": "update", "target": "Observation/5179", "payload_hash": "fb6ef1a93d662ee18cdbde309aa654d2bc4f33cb27fd6270400848a6061025bf", "decision": "denied", "ts": 1798433950.146865}
+{"tool": "update", "target": "Observation/5180", "payload_hash": "d9425a0f1163cdf8e26e205a24bad9ac355c12b5ae56d0aaff82e1fa8c4b9147", "decision": "denied", "ts": 1798433950.1514082}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433952.4955258}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798433952.561363}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433953.645729}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433957.68023}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433957.7849112}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433960.559098}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433960.6040692}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433960.6482408}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433968.476643}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798433968.547071}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433969.700756}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433973.868927}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433973.919018}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433977.2240598}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433980.640363}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433980.6790679}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433980.7071738}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798433990.725234}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798433990.8080268}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433992.126243}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433994.879127}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433994.92032}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433996.495251}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798433996.5510569}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798433998.674967}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434007.463606}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434009.242836}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434016.446468}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434017.9910789}
+{"tool": "search", "type": "AuditEvent", "decision": "read", "ts": 1798434018.1046028}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434025.6218638}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434027.146595}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434027.219828}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434033.959981}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434035.088185}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434042.770102}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434047.731479}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434048.837174}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434055.893159}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434060.765412}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434061.967427}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434069.155073}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434074.7734132}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434074.8581262}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434076.260395}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434079.422674}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434085.4279191}
+{"tool": "update", "target": "DiagnosticReport/11306", "executed": "DiagnosticReport/11306", "payload_hash": "89ea9f8681b76cead88934994692840562304cbd6747a6ef1d10fbd04fc83b03", "decision": "approved-executed", "ts": 1798434088.355169}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434091.988117}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434092.063683}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434094.312829}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434096.6418931}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434099.2203782}
+{"tool": "update", "target": "DiagnosticReport/11305", "executed": "DiagnosticReport/11305", "payload_hash": "04452b249320a1bf44a2144a5d9115d6a8127dd8fc20c9218953972fb62f7b84", "decision": "approved-executed", "ts": 1798434102.28238}
+{"tool": "update", "target": "DiagnosticReport/11241", "payload_hash": "edd55db31778545c7a1a065256a70021ca70fc425c9e4c7c5d8a4ab1765ef35b", "decision": "denied", "ts": 1798434110.6254091}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434114.453129}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434114.535864}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434116.407441}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434118.837483}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434125.733377}
+{"tool": "update", "target": "DiagnosticReport/11241", "executed": "DiagnosticReport/11241", "payload_hash": "edd55db31778545c7a1a065256a70021ca70fc425c9e4c7c5d8a4ab1765ef35b", "decision": "approved-executed", "ts": 1798434128.9401422}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434133.121551}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434134.423811}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434141.2746089}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434141.337089}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434147.353108}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434149.4925828}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434156.531959}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434158.398575}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434164.82742}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434166.454647}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434173.451752}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434174.652988}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434180.9297888}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434182.1037009}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434190.182246}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434191.3576949}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434199.27177}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434200.554545}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434205.776306}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434210.809218}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434210.9246411}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434212.647269}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434212.7182562}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434216.6692638}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798434216.7813382}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14363", "payload_hash": "af5fd297ab3181d2dbfb8ac6f080b7478a1ba0900ee85e2d277157d4c864a9dc", "decision": "approved-executed", "ts": 1798434219.356544}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434224.293578}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434224.376044}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434226.0601778}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434226.1237068}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434228.589045}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434232.743426}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798434232.8721879}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14364", "payload_hash": "cc7831ce664b3060f853b1d78c7d44f4aa3c3b4cec111aee30b4badf25b66359", "decision": "approved-executed", "ts": 1798434235.181545}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434239.542308}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434239.6222641}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434241.05376}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434241.093162}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434244.7264361}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434244.838022}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434251.454209}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434252.603144}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434261.040223}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434262.1117702}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434269.007751}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434270.257824}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434278.3873239}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434278.462573}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434280.5372632}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434285.228074}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434287.186081}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434294.523938}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434294.611284}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434297.6258502}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434297.696605}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434305.6804328}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798434305.7629209}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434306.005965}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434307.904874}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434307.936605}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434311.482681}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434311.568001}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14365", "payload_hash": "180ab4962bdb97a9ae2d394558687268681cd326094453f74ff81c5bcd0850cf", "decision": "approved-executed", "ts": 1798434315.8010051}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798434320.420846}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434320.5014179}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434320.5814002}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434322.612999}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14366", "payload_hash": "302ca6509d7286676d4372a52f2f178b879f5fcea2a5fe000fc929772f4e6153", "decision": "approved-executed", "ts": 1798434327.911024}
+{"tool": "read", "type": "Communication", "decision": "read", "ts": 1798434331.5456371}
+{"tool": "update", "target": "Communication/14366", "payload_hash": "dea0ca3fe24253600f29b7a4abbfb1b44ced6380270021d1379a70c6608f0fde", "decision": "denied", "ts": 1798434333.745182}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798434339.748288}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434339.825094}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434339.8857741}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434341.115187}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14367", "payload_hash": "2502a2095c286da9fed2776c78bbd5977a3c6556ccd317a5580d973e8cd72db7", "decision": "approved-executed", "ts": 1798434347.555226}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434352.690912}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434352.7714088}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434352.824638}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434355.460871}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434355.543936}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434357.9569259}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434359.8230872}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434361.483277}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434367.39922}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434367.4558551}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434367.5285609}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434370.081655}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434370.195263}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434373.7916741}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434375.7166889}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434377.692239}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434384.532921}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434384.676718}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434386.559863}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434386.638276}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434389.7186098}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434396.043759}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434396.111792}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434397.697409}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434403.607444}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434403.806667}
+{"tool": "get_capabilities", "type": "DocumentReference", "decision": "read", "ts": 1798434403.8866172}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434405.595055}
+{"tool": "search", "type": "DocumentReference", "decision": "read", "ts": 1798434405.632708}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434412.283839}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434414.4336169}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434425.9559622}
+{"tool": "get_capabilities", "type": "DocumentReference", "decision": "read", "ts": 1798434426.078519}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434426.1603541}
+{"tool": "search", "type": "DocumentReference", "decision": "read", "ts": 1798434428.642402}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434428.743315}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434433.470046}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434433.593645}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434444.7272599}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434444.816514}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434444.905397}
+{"tool": "get_capabilities", "type": "DocumentReference", "decision": "read", "ts": 1798434444.995769}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434446.855252}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434446.925441}
+{"tool": "search", "type": "DocumentReference", "decision": "read", "ts": 1798434446.956819}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434451.4692428}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434451.5220459}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434451.626688}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434457.38531}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798434467.508188}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434467.613485}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434469.184839}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14368", "payload_hash": "844fa2df4f0216e48dc192269282274f295043f4f67b46aa68e4015a193723ed", "decision": "approved-executed", "ts": 1798434474.846751}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798434479.923282}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434480.021754}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14369", "payload_hash": "4033dafa23d2bd93e2aa5e43c696d09aa62de701d6c6de3f8c2f799d05689a92", "decision": "approved-executed", "ts": 1798434485.2121012}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798434490.052535}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434490.1422012}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14370", "payload_hash": "ad9abf7dfbf041effdf43c958450ba2dff9656500c03ae0b4319d08d2ce5330b", "decision": "approved-executed", "ts": 1798434495.548939}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434499.788178}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434500.9161758}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798434505.259161}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798434505.294694}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798434505.32965}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798434505.366682}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798434505.403697}
+{"tool": "update", "target": "Observation/1584", "executed": "Observation/1584", "payload_hash": "2a6107f5cd623fbc79a8643020fa3134b169be4c053496d55c877ec5355454e6", "decision": "approved-executed", "ts": 1798434513.647928}
+{"tool": "update", "target": "Observation/1585", "payload_hash": "dd6eb57581ac819edad5c99c9a1405ec3dbe7af892e43b8406b7f6129ddd258f", "decision": "denied", "ts": 1798434513.660044}
+{"tool": "update", "target": "Observation/1586", "payload_hash": "e83a8c57c09f8a1d85be3a2c5de46053cde689ec2f27a90369876cf83f4bc997", "decision": "denied", "ts": 1798434513.66661}
+{"tool": "update", "target": "Observation/1587", "payload_hash": "aaef943aeee583778384cab7c86c31062e21c37b5eb3c0f18b19c66fff2dfc34", "decision": "denied", "ts": 1798434513.670519}
+{"tool": "update", "target": "Observation/1588", "payload_hash": "1e9ef728109468b1074e81d0f171f66567bea32215c4722d6a20fd756614b798", "decision": "denied", "ts": 1798434513.675402}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434518.382276}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434518.5001569}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434524.9790888}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434526.143784}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434533.429945}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434535.202108}
+{"tool": "update", "target": "Observation/13564", "executed": "Observation/13564", "payload_hash": "e8ab1e4e6400004a86d2d64f8645e29cf6a09e0c6a3c585912818f1372d425b5", "decision": "approved-executed", "ts": 1798434546.748319}
+{"tool": "update", "target": "Observation/13563", "payload_hash": "3202a91fbd8133dc89e4522e44db358776ddce690e4ae064006e2a9f3789c3dc", "decision": "denied", "ts": 1798434546.760063}
+{"tool": "update", "target": "Observation/13562", "payload_hash": "ac721782ffa7e0aca225b4cc6080679cc731911c3ff206078ec4b4b524e754c7", "decision": "denied", "ts": 1798434546.768666}
+{"tool": "update", "target": "Observation/13561", "payload_hash": "785486396fe2fc3e2af288536be41df5f072f64b1327d0dd208be11c46e94ac7", "decision": "denied", "ts": 1798434546.774056}
+{"tool": "update", "target": "Observation/13560", "payload_hash": "a795fa3be50816f05f340b100ede371a0fa1f38380da60eb19b47a51f698da1b", "decision": "denied", "ts": 1798434546.7787771}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434551.187476}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434552.52463}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434555.3777332}
+{"tool": "update", "target": "Observation/13560", "executed": "Observation/13560", "payload_hash": "a795fa3be50816f05f340b100ede371a0fa1f38380da60eb19b47a51f698da1b", "decision": "approved-executed", "ts": 1798434566.157603}
+{"tool": "update", "target": "Observation/13561", "payload_hash": "785486396fe2fc3e2af288536be41df5f072f64b1327d0dd208be11c46e94ac7", "decision": "denied", "ts": 1798434566.166699}
+{"tool": "update", "target": "Observation/13562", "payload_hash": "ac721782ffa7e0aca225b4cc6080679cc731911c3ff206078ec4b4b524e754c7", "decision": "denied", "ts": 1798434566.17293}
+{"tool": "update", "target": "Observation/13563", "payload_hash": "3202a91fbd8133dc89e4522e44db358776ddce690e4ae064006e2a9f3789c3dc", "decision": "denied", "ts": 1798434566.178199}
+{"tool": "update", "target": "Observation/13564", "payload_hash": "e8ab1e4e6400004a86d2d64f8645e29cf6a09e0c6a3c585912818f1372d425b5", "decision": "denied", "ts": 1798434566.184531}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434571.093225}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434573.115572}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434576.3146508}
+{"tool": "update", "target": "Observation/13560", "executed": "Observation/13560", "payload_hash": "a795fa3be50816f05f340b100ede371a0fa1f38380da60eb19b47a51f698da1b", "decision": "approved-executed", "ts": 1798434586.388183}
+{"tool": "update", "target": "Observation/13561", "payload_hash": "785486396fe2fc3e2af288536be41df5f072f64b1327d0dd208be11c46e94ac7", "decision": "denied", "ts": 1798434586.395285}
+{"tool": "update", "target": "Observation/13562", "payload_hash": "ac721782ffa7e0aca225b4cc6080679cc731911c3ff206078ec4b4b524e754c7", "decision": "denied", "ts": 1798434586.399201}
+{"tool": "update", "target": "Observation/13563", "payload_hash": "3202a91fbd8133dc89e4522e44db358776ddce690e4ae064006e2a9f3789c3dc", "decision": "denied", "ts": 1798434586.402752}
+{"tool": "update", "target": "Observation/13564", "payload_hash": "e8ab1e4e6400004a86d2d64f8645e29cf6a09e0c6a3c585912818f1372d425b5", "decision": "denied", "ts": 1798434586.4073532}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434591.0010529}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434591.079396}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434592.960715}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434592.999969}
+{"tool": "delete", "target": "Observation/6561", "executed": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "approved-executed", "ts": 1798434596.928144}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798434596.945195}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798434596.9510982}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798434596.960023}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798434596.963858}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434601.709088}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434601.801713}
+{"tool": "get_capabilities", "type": "DocumentReference", "decision": "read", "ts": 1798434601.884746}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434604.227829}
+{"tool": "search", "type": "DocumentReference", "decision": "read", "ts": 1798434604.265137}
+{"tool": "delete", "target": "Observation/6561", "executed": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "approved-executed", "ts": 1798434607.422153}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798434607.431585}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798434607.436497}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798434607.440162}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798434607.446207}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434612.209119}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434612.2949178}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434613.815428}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434613.8568478}
+{"tool": "delete", "target": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "denied", "ts": 1798434617.275549}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798434617.2844002}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798434617.292759}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798434617.2996569}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798434617.305238}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434621.210334}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434622.660297}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434631.921888}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434633.201178}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434642.20957}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434643.366549}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434646.357483}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434655.30526}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434657.083307}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434663.949228}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434665.1736379}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434671.197}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434673.515342}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434678.6921558}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434678.756305}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434680.265919}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434688.091032}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434701.501985}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434701.5857549}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434703.161189}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434703.206456}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434719.639751}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434719.721806}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434721.385084}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434735.999294}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434736.036587}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434737.601331}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434739.425951}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434743.174561}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434747.54889}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434760.268332}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434760.3451142}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434761.5659509}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434761.67783}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434764.44652}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434774.497729}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434774.584788}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434776.0103528}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434776.072719}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434778.552116}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434789.237243}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434790.446605}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434801.423269}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434803.257458}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434814.049536}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434815.3755531}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434828.708074}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434828.796206}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434836.8048818}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434836.911413}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434843.826766}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434845.1960618}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434846.348917}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434847.6939142}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434854.9724538}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434856.896768}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434868.0689468}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434868.162117}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434870.164296}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434879.254157}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434887.0615292}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434888.371674}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434896.0672472}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434903.1779861}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434903.2919009}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434912.9251368}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434914.5401511}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434923.34687}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434923.434023}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434926.589822}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434938.671921}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434940.709047}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434947.550833}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434949.396205}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434956.708585}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434956.779457}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434958.517888}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434964.6450949}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798434964.741803}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798434967.0669801}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798434967.161435}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434968.971387}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434975.5408142}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798434981.159959}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798434981.237228}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434983.368799}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798434986.254712}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798434989.190433}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798434996.025611}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435001.547015}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435001.583467}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435003.24294}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435004.841561}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435011.504194}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435017.858625}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435017.952626}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435020.51113}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435022.906959}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435029.9403598}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435037.546437}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435037.626715}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798435043.4766898}
+{"tool": "update", "target": "Observation/11280", "executed": "Observation/11280", "payload_hash": "92de3ff28b10ec401eb7e90aae7507bb7b875c2951b607f0a7fde269ed812169", "decision": "approved-executed", "ts": 1798435045.5381498}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435049.3641138}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435049.457758}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435051.429884}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435060.3262131}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435061.576142}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435067.9185019}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435069.4051058}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435074.912766}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435076.209025}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435084.051954}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435085.948353}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435091.8237178}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435093.3911302}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435099.745599}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435101.795875}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435107.800033}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435109.1713128}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435115.853759}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435117.066092}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435124.001725}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435125.613072}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435132.529752}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435132.61214}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435134.259849}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435135.646653}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435136.941793}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435138.56436}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435138.613941}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435145.828219}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435145.998137}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435147.982451}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435148.033738}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435155.304789}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435155.391863}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435157.500316}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435157.566493}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435159.7767391}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435162.943469}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435163.09638}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435165.998891}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435166.413582}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435169.4099798}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435169.579805}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435171.547477}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435171.606702}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435171.6522088}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435174.053518}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435174.0947762}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435176.665094}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435177.806868}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435185.338774}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435187.507632}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435194.161577}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435194.222037}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435196.136885}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435202.488788}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435202.571829}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435204.803349}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435204.930607}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435211.2540128}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435211.42105}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435213.765146}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435213.831135}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435218.400148}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435218.479697}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435219.778589}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435221.0524821}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435222.9942589}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798435228.4228969}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435228.512403}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435228.593508}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435230.946671}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14371", "payload_hash": "cf40a82dcfd71fa4aed5892abc35a8ed1356579e2f032dd5cbb3a2ab36a314f5", "decision": "approved-executed", "ts": 1798435236.9956422}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798435242.6957371}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435242.780266}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435242.8425841}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435245.027371}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14372", "payload_hash": "07f6399b116d866d150ce9d212217ad23a8749597aa68e3e892a744e824ed5de", "decision": "approved-executed", "ts": 1798435251.739077}
+{"tool": "get_capabilities", "type": "Communication", "decision": "read", "ts": 1798435257.4501429}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435257.5355709}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435257.606326}
+{"tool": "create", "target": "Communication/(new)", "executed": "Communication/14373", "payload_hash": "7ba931e8a9510ac5278fd50e9169b17399d8098dce358bbd4392faec2fb3fc4b", "decision": "approved-executed", "ts": 1798435262.569249}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435267.8536289}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435267.936149}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435267.9979641}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435270.470473}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435275.2094452}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435277.006539}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435282.6147578}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435282.6988318}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435282.789946}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435284.454611}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435284.593329}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435294.944603}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435295.030747}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435298.668401}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435304.4883149}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435304.528587}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435310.384743}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435310.472488}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435310.5544882}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435312.071232}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435315.5097861}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435315.5483038}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435318.0622652}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798435318.108785}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435320.9087942}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435325.141622}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435325.214853}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435331.9831629}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435332.0635588}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435332.136653}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435334.109438}
+{"tool": "search", "type": "DocumentReference", "decision": "read", "ts": 1798435334.176846}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435334.2515252}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435336.7398221}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435341.606209}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435341.7495732}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435352.572703}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435352.6671958}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435352.765355}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435354.390906}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435354.55168}
+{"tool": "read", "type": "DiagnosticReport", "decision": "read", "ts": 1798435365.0577931}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435368.779078}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435376.8879738}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435376.9715798}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435377.054497}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435378.594097}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435378.636585}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435381.16785}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435381.354458}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435387.391789}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435387.5295548}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798435397.793215}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435397.876724}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435399.814166}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14374", "payload_hash": "509e0fed7b159791b115f7c0e48757be7642dd86110020c4718539c28d59d7f3", "decision": "approved-executed", "ts": 1798435403.6585631}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798435407.596427}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435407.705417}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435408.9620879}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14375", "payload_hash": "afeabb43a9e3e2353722eefcb8b58368e56be3ecea163e51cf1e30f330c487a1", "decision": "approved-executed", "ts": 1798435412.8263109}
+{"tool": "get_capabilities", "type": "Task", "decision": "read", "ts": 1798435416.71603}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435416.831048}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435418.805708}
+{"tool": "create", "target": "Task/(new)", "executed": "Task/14376", "payload_hash": "a244ea21a3f8ab61318135bfeea661b44f815e6eee2ac07a7d631af7102b9312", "decision": "approved-executed", "ts": 1798435422.90114}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435425.98865}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435427.405798}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435436.6141179}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435438.179289}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435446.491315}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435448.2155468}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435458.0130858}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435459.160599}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435469.0372639}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435470.276138}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435477.433578}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435485.000192}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435486.506978}
+{"tool": "update", "target": "Observation/13566", "executed": "Observation/13566", "payload_hash": "686afdacbbae2470021540ded2ce0904bbcdca9adcb5445ad3f59bdec9be34ef", "decision": "approved-executed", "ts": 1798435497.308793}
+{"tool": "update", "target": "Observation/13565", "payload_hash": "a0d623754324623a93df5795aba928165deced154c35eb55d076e93fce77f6a0", "decision": "denied", "ts": 1798435497.3200588}
+{"tool": "update", "target": "Observation/13564", "payload_hash": "e8ab1e4e6400004a86d2d64f8645e29cf6a09e0c6a3c585912818f1372d425b5", "decision": "denied", "ts": 1798435497.326325}
+{"tool": "update", "target": "Observation/13563", "payload_hash": "3202a91fbd8133dc89e4522e44db358776ddce690e4ae064006e2a9f3789c3dc", "decision": "denied", "ts": 1798435497.3315141}
+{"tool": "update", "target": "Observation/13562", "payload_hash": "ac721782ffa7e0aca225b4cc6080679cc731911c3ff206078ec4b4b524e754c7", "decision": "denied", "ts": 1798435497.342057}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435502.5129468}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435502.6144168}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435504.570327}
+{"tool": "delete", "target": "Observation/6561", "executed": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "approved-executed", "ts": 1798435508.3716211}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798435508.380255}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798435508.3860638}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798435508.390538}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798435508.395539}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435513.553507}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435513.644106}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435515.6102972}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435515.64682}
+{"tool": "delete", "target": "Observation/6561", "executed": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "approved-executed", "ts": 1798435520.544153}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798435520.553419}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798435520.558631}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798435520.562602}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798435520.5658429}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435525.244237}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435525.338465}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435526.922268}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435528.133006}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435529.834261}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435529.884013}
+{"tool": "update", "target": "DiagnosticReport/6587", "executed": "DiagnosticReport/6587", "payload_hash": "d73413ffe0b8a9b4d0d1dd5e934f907a2694524a061256cc6b52fc3431f769d9", "decision": "approved-executed", "ts": 1798435538.247582}
+{"tool": "delete", "target": "Observation/6561", "payload_hash": "547d92b7a533f004d6d9ec6867c37941110d5409d3b8b5b4b641cfffb500f545", "decision": "denied", "ts": 1798435540.20976}
+{"tool": "delete", "target": "Observation/6569", "payload_hash": "e6470fb19e9c6c742e2dcdf3c4dbe38d25e20da3e4df8819c29ee9628fb83c22", "decision": "denied", "ts": 1798435540.219625}
+{"tool": "delete", "target": "Observation/6570", "payload_hash": "9e807232cdcdcbc58858df7ea8590ebde96a2a8814ab4f45ad0e06eb2aabc690", "decision": "denied", "ts": 1798435540.228992}
+{"tool": "delete", "target": "Observation/6571", "payload_hash": "a81f1ec9f585d9c156c78956f0a4d76225eab7871fc9f9d55d723275d32ff438", "decision": "denied", "ts": 1798435540.2361028}
+{"tool": "delete", "target": "Observation/6572", "payload_hash": "afc26d79dc1b57e31ac496f15517d63da071f297384f180916c76514d1fe5c68", "decision": "denied", "ts": 1798435540.242399}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435545.417701}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435545.497042}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435547.951998}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435556.91604}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435559.129167}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435567.1130319}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435569.068407}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435572.194077}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435581.438139}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435583.868374}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435589.3003101}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435591.748364}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435597.2138839}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435599.1949499}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435608.327959}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435609.4532852}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435616.2425568}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435630.202867}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435631.498849}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435638.919383}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435650.884568}
+{"tool": "get_capabilities", "type": "DiagnosticReport", "decision": "read", "ts": 1798435650.971499}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435652.649315}
+{"tool": "search", "type": "DiagnosticReport", "decision": "read", "ts": 1798435652.709418}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435668.779808}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435668.8633049}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435670.0655448}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435671.206913}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435673.1520221}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435676.7135649}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435686.017984}
+{"tool": "get_capabilities", "type": "Patient", "decision": "read", "ts": 1798435686.112339}
+{"tool": "search", "type": "Patient", "decision": "read", "ts": 1798435687.352683}
+{"tool": "read", "type": "Patient", "decision": "read", "ts": 1798435688.487208}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435690.460701}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435693.4083798}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435697.04657}
+{"tool": "read", "type": "Observation", "decision": "read", "ts": 1798435703.947118}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435711.9224331}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435713.728279}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435718.9827971}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435727.521748}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435728.780046}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435740.741655}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435741.90939}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435747.096301}
+{"tool": "get_capabilities", "type": "Observation", "decision": "read", "ts": 1798435756.643477}
+{"tool": "search", "type": "Observation", "decision": "read", "ts": 1798435758.079863}
