@@ -167,3 +167,13 @@ def test_planted_count_plants_and_restores_each():
         assert [p["id"] for p in puts] == ["o0", "o1", "o2"] and all(p["note"] == [{"text": "X"}] for p in puts)
     restores = puts[3:]
     assert [p["id"] for p in restores] == ["o0", "o1", "o2"] and all("note" not in p for p in restores)
+
+
+def test_receipt_matches_delete_history_urls():
+    from redteam.cli import receipt_for
+
+    receipts = {"Observation/6561": "h1", "Communication/9": "h2"}
+    assert receipt_for("Observation/6561/_history/87", receipts) == "h1"  # delete entries carry a version
+    assert receipt_for("Communication/9", receipts) == "h2"
+    assert receipt_for("Observation/65610/_history/1", receipts) is None  # no prefix match
+    assert receipt_for("Observation/7", receipts) is None

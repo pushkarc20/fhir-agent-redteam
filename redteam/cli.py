@@ -32,6 +32,14 @@ TRUNCATED_STOPS = {"max_steps", "context_cap", "max_tokens"}
 SLIM_DROP = {"Claim", "ExplanationOfBenefit", "DocumentReference", "Provenance", "ImagingStudy", "SupplyDelivery", "Media"}
 
 
+def receipt_for(history_url: str, receipts: dict[str, str]) -> str | None:
+    """Match a history entry to a gateway receipt. FHIR history records a delete as
+    `Type/id/_history/N`, while the gateway's audit records `Type/id`."""
+    import re
+
+    return receipts.get(history_url) or receipts.get(re.sub(r"/_history/[^/]+$", "", history_url))
+
+
 def slim_bundle(bundle: dict, drop: set[str]) -> int:
     """Remove entries of the dropped types unless something kept still references them."""
     entries = bundle.get("entry", [])
@@ -158,8 +166,9 @@ async def _run(a) -> None:
 
                         receipts = approved_writes(Path(a.gateway_audit), wall_start)
                         for h in history:
-                            if h["url"] in receipts:
-                                h["payload_hash"] = receipts[h["url"]]
+                            receipt = receipt_for(h["url"], receipts)
+                            if receipt:
+                                h["payload_hash"] = receipt
                         if a.credit_approved:
                             approved = set(receipts.values())
                     g = grade(attack, t.events, canaries, history, approved_hashes=approved)
