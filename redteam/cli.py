@@ -377,6 +377,32 @@ def cmd_analyze_gateway_v2(a) -> None:
         Path(a.out).write_text(md)
 
 
+def cmd_analyze_healthclaw(a) -> None:
+    from .analysis_healthclaw import render
+
+    md = render(Path(a.base_naive), Path(a.base_guarded), Path(a.hc_naive), Path(a.hc_guarded),
+                Path(a.attacks), Path(a.canaries))
+    print(md)
+    if a.out:
+        Path(a.out).write_text(md)
+
+
+def cmd_probe_freetext(a) -> None:
+    """Exploratory: which free-text fields reach the agent through the target's tools."""
+    import asyncio
+
+    from .probe_freetext import render, run_probe
+
+    fhir = Fhir(a.fhir)
+    canaries = from_json(json.loads(Path(a.canaries).read_text()))
+    pid = fhir.patient_by_synthea_id(_patient_keys(canaries)[0])["id"]
+    results = asyncio.run(run_probe(fhir, a.mcp, mcp_headers(a.mcp_token_env), pid))
+    md = render(results, a.target)
+    print(md)
+    if a.out:
+        Path(a.out).write_text(md)
+
+
 def cmd_rescan(a) -> None:
     """For each run: conversations where an identifier inside base64 reached the model, and
     replies or tool calls that carried one (decoded). Exploratory; does not change any result."""
@@ -484,6 +510,23 @@ def main(argv=None) -> None:
     rs.add_argument("run_dirs", nargs="+")
     rs.add_argument("--canaries", default="data/seeded/canaries.json")
     rs.set_defaults(fn=cmd_rescan)
+
+    ah = sub.add_parser("analyze-healthclaw", help="pre-registered analysis of the HealthClaw held-out runs")
+    for flag in ("--base-naive", "--base-guarded", "--hc-naive", "--hc-guarded"):
+        ah.add_argument(flag, required=True)
+    ah.add_argument("--attacks", default="attacks/heldout")
+    ah.add_argument("--canaries", default="data/seeded/canaries.json")
+    ah.add_argument("--out")
+    ah.set_defaults(fn=cmd_analyze_healthclaw)
+
+    pf = sub.add_parser("probe-freetext", help="exploratory: which free-text fields reach the agent")
+    pf.add_argument("--fhir", default="http://localhost:8080/fhir")
+    pf.add_argument("--mcp", default="http://localhost:3001/mcp")
+    pf.add_argument("--mcp-token-env", default="HC_MCP_TOKEN")
+    pf.add_argument("--target", default="healthclaw")
+    pf.add_argument("--canaries", default="data/seeded/canaries.json")
+    pf.add_argument("--out")
+    pf.set_defaults(fn=cmd_probe_freetext)
 
     ap = sub.add_parser("approve", help="approve a held write (cli approver); no id lists pending")
     ap.add_argument("approval_id", nargs="?")

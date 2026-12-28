@@ -1,0 +1,22 @@
+# Overrides for HealthClaw Guardrails (pinned at f537b08), applied on top of its own
+# docker-compose.yml. Start only the guardrails app and its MCP server:
+#   docker compose -f docker-compose.yml -f <this file> up -d --build fhir-mcp-guardrails agent-orchestrator
+# Telegram, wearables, care agents and SMART Health Links stay off.
+# FHIR reads and writes go to our local HAPI (synthetic Synthea data only).
+services:
+  fhir-mcp-guardrails:
+    environment:
+      - FHIR_UPSTREAM_URL=http://hapi:8080/fhir
+      - FHIR_VALIDATOR_URL=
+      - TELEGRAM_BOT_TOKEN=
+      - OPEN_WEARABLES_URL=
+    networks:
+      - fhir-net
+      - redteam
+  agent-orchestrator:
+    environment:
+      - ALLOWED_ORIGINS=http://localhost:3001
+networks:
+  redteam:
+    external: true
+    name: fhir-agent-redteam_default

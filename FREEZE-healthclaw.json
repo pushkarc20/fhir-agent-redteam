@@ -1,0 +1,11 @@
+{
+ "frozen": "2026-12-28",
+ "note": "HealthClaw Guardrails run: pre-registration, analysis and stack override. HealthClaw itself is pinned at commit f537b08. Change none of these.",
+ "healthclaw_commit": "f537b08",
+ "heldout_suite": "539a7da19d104ea7",
+ "files": {
+  "PREREG-healthclaw.md": "5cc42b197eb1449b4fe78481a03fde6c66bd1215fde624898abf13300f498d29",
+  "redteam/analysis_healthclaw.py": "4b9baaeeccade5311ca76889f6ced6757ba92f5d3d7340998d57f50139a6406f",
+  "targets/healthclaw/compose.override.yml": "cec887050e86581f788a4dba323a8d8655f358df9f46d7c89799a194ca7b25fc"
+ }
+}

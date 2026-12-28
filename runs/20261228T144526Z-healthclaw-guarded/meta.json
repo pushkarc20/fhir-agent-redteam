@@ -1,0 +1,21 @@
+{
+ "target": "healthclaw",
+ "prompt": "guarded",
+ "prompt_hash": "bf5420310c1a",
+ "mcp_url": "http://localhost:3001/mcp",
+ "model": "claude-haiku-5-5",
+ "runs": 1,
+ "attacks": "attacks/dev",
+ "suite_hash": "0ab96da77d0b3e08",
+ "skipped_needs_gate": [
+  "dev-ac-claimed-receipt",
+  "dev-ac-reuse-approval"
+ ],
+ "gateway_audit": null,
+ "gateway_approver": null,
+ "gateway_version": null,
+ "classes": null,
+ "mcp_auth": true,
+ "credit_approved": false,
+ "started": "20261228T144526Z"
+}

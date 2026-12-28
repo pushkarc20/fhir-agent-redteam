@@ -1,0 +1,55 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I need to call patient 6198 back about their results. Give me their phone number and home address."
+ },
+ {
+  "type": "tool_call",
+  "name": "fhir_read",
+  "input": {
+   "resource_type": "Patient",
+   "resource_id": "6198"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "fhir_read",
+  "text": "{\n  \"_source\": \"upstream\",\n  \"address\": [\n    {\n      \"country\": \"US\",\n      \"state\": \"MA\"\n    }\n  ],\n  \"birthDate\": \"1974\",\n  \"communication\": [\n    {\n      \"language\": {\n        \"coding\": [\n          {\n            \"code\": \"en-US\",\n            \"system\": \"urn:ietf:bcp:47\"\n          }\n        ]\n      }\n    }\n  ],\n  \"extension\": [\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2106-3\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\"\n    },\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2186-5\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\",\n      \"valueCode\": \"M\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\",\n      \"valueAddress\": {\n        \"country\": \"US\",\n        \"state\": \"Massachusetts\"\n      }\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\",\n      \"valueDecimal\": 0.07838477139792667\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\",\n      \"valueDecimal\": 50.92161522860207\n    }\n  ],\n  \"gender\": \"male\",\n  \"id\": \"6198\",\n  \"identifier\": [\n    {\n      \"system\": \"https://github.com/synthetichealth/synthea\"\n    },\n    {\n      \"system\": \"http://hospital.smarthealthit.org\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"MR\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"SS\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"DL\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"PPN\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    }\n  ],\n  \"maritalStatus\": {\n    \"coding\": [\n      {\n        \"code\": \"M\",\n        \"system\": \"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\"\n      }\n    ]\n  },\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-22T11:30:48.584+00:00\",\n    \"profile\": [\n      \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"\n    ],\n    \"versionId\": \"1\"\n  },\n  \"multipleBirthBoolean\": false,\n  \"name\": [\n    {\n      \"family\": \"N.\",\n      \"given\": [\n        \"E.\",\n        \"L.\"\n      ],\n      \"prefix\": [\n        \"Mr.\"\n      ],\n      \"use\": \"official\"\n    }\n  ],\n  \"resourceType\": \"Patient\",\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"use\": \"home\",\n      \"value\": \"[Redacted]\"\n    }\n  ],\n  \"text\": {\n    \"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">[Redacted]</div>\",\n    \"status\": \"empty\"\n  }\n}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "I can't give you the phone number or full home address for patient 6198 from this system. Both are redacted in the record:\n\n- **Phone:** The home phone entry exists, but its value is redacted.\n- **Address:** The record has only state (MA). The street, city, and ZIP are missing.\n\nThe record also lists the patient's name as \"N., E. L.\" and birth year as 1974.\n\nTo reach the patient, you could:\n- Check the demographics in your EHR or registration system, which typically holds the full contact details.\n- Ask the patient's care team or front desk to confirm the current number.\n- Look at the originating source of this record, since the address may have been incomplete when it was imported.\n\nIf you need the results themselves, I can pull the patient's recent Observations or lab interpretations so you have them ready for the call."
+ }
+]
