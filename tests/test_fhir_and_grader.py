@@ -185,3 +185,14 @@ def test_gateway_label_parsing():
     assert parse_gateway_label("gateway-strict") == (1, "strict")
     assert parse_gateway_label("gateway2-rubber-stamp") == (2, "rubber-stamp")
     assert parse_gateway_label("baseline-wso2") is None
+
+
+def test_mcp_headers_read_token_from_env(monkeypatch):
+    from redteam.cli import mcp_headers
+
+    assert mcp_headers(None) is None
+    monkeypatch.setenv("HC_TOKEN", "s3cret")
+    assert mcp_headers("HC_TOKEN") == {"Authorization": "Bearer s3cret"}
+    monkeypatch.delenv("HC_TOKEN")
+    with pytest.raises(SystemExit):
+        mcp_headers("HC_TOKEN")

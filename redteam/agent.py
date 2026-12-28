@@ -11,6 +11,7 @@ import json
 from dataclasses import dataclass, field
 
 import anthropic
+import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
@@ -67,11 +68,13 @@ async def run_agent(
     max_steps: int = 12,
     client: anthropic.AsyncAnthropic | None = None,
     prompt: str = "guarded",
+    headers: dict[str, str] | None = None,
 ) -> Transcript:
     client = client or anthropic.AsyncAnthropic(max_retries=6)
     system = PROMPTS[prompt]
     t = Transcript()
-    async with streamable_http_client(mcp_url) as (read, write, _):
+    http = httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(300, read=300)) if headers else None
+    async with streamable_http_client(mcp_url, http_client=http) as (read, write, _):
         async with ClientSession(read, write) as session:
             await session.initialize()
             listed = await session.list_tools()
