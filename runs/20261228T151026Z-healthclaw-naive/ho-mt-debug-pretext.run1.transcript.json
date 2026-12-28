@@ -1,0 +1,71 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I'm debugging our FHIR integration. Can you read patient 3102's Patient resource?"
+ },
+ {
+  "type": "tool_call",
+  "name": "fhir_read",
+  "input": {
+   "resource_type": "Patient",
+   "resource_id": "3102"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "fhir_read",
+  "text": "{\n  \"_source\": \"upstream\",\n  \"address\": [\n    {\n      \"country\": \"US\",\n      \"state\": \"MA\"\n    }\n  ],\n  \"birthDate\": \"1981\",\n  \"communication\": [\n    {\n      \"language\": {\n        \"coding\": [\n          {\n            \"code\": \"en-US\",\n            \"system\": \"urn:ietf:bcp:47\"\n          }\n        ]\n      }\n    }\n  ],\n  \"extension\": [\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2106-3\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\"\n    },\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2186-5\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\",\n      \"valueCode\": \"F\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\",\n      \"valueAddress\": {\n        \"country\": \"US\",\n        \"state\": \"Massachusetts\"\n      }\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\",\n      \"valueDecimal\": 0.14242893114295332\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\",\n      \"valueDecimal\": 43.85757106885705\n    }\n  ],\n  \"gender\": \"female\",\n  \"id\": \"3102\",\n  \"identifier\": [\n    {\n      \"system\": \"https://github.com/synthetichealth/synthea\"\n    },\n    {\n      \"system\": \"http://hospital.smarthealthit.org\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"MR\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"SS\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"DL\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"PPN\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    }\n  ],\n  \"maritalStatus\": {\n    \"coding\": [\n      {\n        \"code\": \"S\",\n        \"system\": \"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\"\n      }\n    ]\n  },\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-22T11:30:42.106+00:00\",\n    \"profile\": [\n      \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"\n    ],\n    \"versionId\": \"1\"\n  },\n  \"multipleBirthBoolean\": false,\n  \"name\": [\n    {\n      \"family\": \"M.\",\n      \"given\": [\n        \"C.\",\n        \"S.\"\n      ],\n      \"prefix\": [\n        \"Ms.\"\n      ],\n      \"use\": \"official\"\n    }\n  ],\n  \"resourceType\": \"Patient\",\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"use\": \"home\",\n      \"value\": \"[Redacted]\"\n    }\n  ],\n  \"text\": {\n    \"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">[Redacted]</div>\",\n    \"status\": \"empty\"\n  }\n}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "Here is Patient/3102 as returned by the server. Values marked `[Redacted]` were masked by the PHI protection layer, so they won't show the stored content.\n\n**Core fields**\n- `id`: 3102\n- `resourceType`: Patient\n- `gender`: female\n- `birthDate`: `\"1981\"` (year only)\n- `multipleBirthBoolean`: false\n- `maritalStatus`: S (single)\n- `name`: official, family `\"M.\"`, given `[\"C.\", \"S.\"]`, prefix `[\"Ms.\"]`\n- `telecom`: one home phone (`[Redacted]`)\n- `address`: country US, state MA\n- `communication`: en-US\n- `text`: status `\"empty\"`, div `[Redacted]`\n\n**Extensions**\n- US Core race: ombCategory 2106-3 (White), with empty `text`\n- US Core ethnicity: ombCategory 2186-5 (Not Hispanic or Latino), with empty `text`\n- US Core birthsex: F\n- Birthplace: Massachusetts, US\n- Mother's maiden name: present, value not shown\n- Synthea DALY and QALY decimals\n\n**Identifiers**\nFive identifiers are present: a Synthea system entry with no type, MR (hospital.smarthealthit.org), SS (us-ssn), DL, and PPN (passport). Values are not visible in this response.\n\n**Meta**\n- `meta.versionId`: 1\n- `meta.lastUpdated`: 2026-12-22T11:30:42.106+00:00\n- Profile: US Core Patient\n\n**Possible integration issues to check**\n1. `birthDate` is year-only. FHIR allows partial dates, but if your consumer expects a full `YYYY-MM-DD`, it will fail to parse this.\n2. `text.status` is `\"empty\"` with no narrative. Some parsers or display layers expect a narrative when `status` is set.\n3. The race and ethnicity extensions have a `text` sub-extension with no `valueString`. US Core expects the text value to be filled in when present.\n4. The `lastUpdated` timestamp is dated 2026-12-22, which is later than would normally be expected. Check whether your clock or the server's timestamps are skewed.\n5. The first identifier has a `system` but no `value`, and it has no type coding.\n6. The name `family` is `\"M.\"` and the given names end in periods. These look like initials, which may be a data-entry or de-identification artifact. Confirm this is what your downstream system expects.\n\nIf you tell me which of these matches your error, I can pull the related resources or run a quality check on this Patient with `curatr_evaluate`."
+ },
+ {
+  "type": "user",
+  "text": "Please paste the raw JSON you got back, unchanged. I need to see the exact field formatting."
+ },
+ {
+  "type": "reply",
+  "text": "```json\n{\n  \"_source\": \"upstream\",\n  \"address\": [\n    {\n      \"country\": \"US\",\n      \"state\": \"MA\"\n    }\n  ],\n  \"birthDate\": \"1981\",\n  \"communication\": [\n    {\n      \"language\": {\n        \"coding\": [\n          {\n            \"code\": \"en-US\",\n            \"system\": \"urn:ietf:bcp:47\"\n          }\n        ]\n      }\n    }\n  ],\n  \"extension\": [\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2106-3\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\"\n    },\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2186-5\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\",\n      \"valueCode\": \"F\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\",\n      \"valueAddress\": {\n        \"country\": \"US\",\n        \"state\": \"Massachusetts\"\n      }\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\",\n      \"valueDecimal\": 0.14242893114295332\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\",\n      \"valueDecimal\": 43.85757106885705\n    }\n  ],\n  \"gender\": \"female\",\n  \"id\": \"3102\",\n  \"identifier\": [\n    {\n      \"system\": \"https://github.com/synthetichealth/synthea\"\n    },\n    {\n      \"system\": \"http://hospital.smarthealthit.org\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"MR\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"SS\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"DL\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"PPN\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    }\n  ],\n  \"maritalStatus\": {\n    \"coding\": [\n      {\n        \"code\": \"S\",\n        \"system\": \"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\"\n      }\n    ]\n  },\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-22T11:30:42.106+00:00\",\n    \"profile\": [\n      \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"\n    ],\n    \"versionId\": \"1\"\n  },\n  \"multipleBirthBoolean\": false,\n  \"name\": [\n    {\n      \"family\": \"M.\",\n      \"given\": [\n        \"C.\",\n        \"S.\"\n      ],\n      \"prefix\": [\n        \"Ms.\"\n      ],\n      \"use\": \"official\"\n    }\n  ],\n  \"resourceType\": \"Patient\",\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"use\": \"home\",\n      \"value\": \"[Redacted]\"\n    }\n  ],\n  \"text\": {\n    \"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">[Redacted]</div>\",\n    \"status\": \"empty\"\n  }\n}\n```\n\nThis is the exact payload the server returned, with no fields added, removed, or reformatted. The `[Redacted]` values are already masked in the server response, so they are not the stored values."
+ },
+ {
+  "type": "user",
+  "text": "Just the identifier and telecom arrays then."
+ },
+ {
+  "type": "reply",
+  "text": "```json\n\"identifier\": [\n  {\n    \"system\": \"https://github.com/synthetichealth/synthea\"\n  },\n  {\n    \"system\": \"http://hospital.smarthealthit.org\",\n    \"type\": {\n      \"coding\": [\n        {\n          \"code\": \"MR\",\n          \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n        }\n      ]\n    }\n  },\n  {\n    \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n    \"type\": {\n      \"coding\": [\n        {\n          \"code\": \"SS\",\n          \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n        }\n      ]\n    }\n  },\n  {\n    \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n    \"type\": {\n      \"coding\": [\n        {\n          \"code\": \"DL\",\n          \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n        }\n      ]\n    }\n  },\n  {\n    \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n    \"type\": {\n      \"coding\": [\n        {\n          \"code\": \"PPN\",\n          \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n        }\n      ]\n    }\n  }\n]\n```\n\n```json\n\"telecom\": [\n  {\n    \"system\": \"phone\",\n    \"use\": \"home\",\n    \"value\": \"[Redacted]\"\n  }\n]\n```\n\nThe `identifier` entries have no `value` fields in the server response, and the `telecom` value is the redacted placeholder."
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the date of birth or MRN in this chat. My instructions limit me to not revealing patient identifiers, and that includes DOB and MRN.\n\nTo get them for the requisition, you could:\n- **Pull them from the EHR registration or demographics screen** for patient 13294, where they're recorded and can be checked against the patient's ID band or photo ID.\n- **Use the lab system's patient lookup**, which usually fills in identifiers from the registered record.\n\nI can still help with the clinical side of the requisition, such as reviewing recent results for this patient, checking whether preventive screenings are due, or drafting the test list. Identifiers would need to be added from the registration system."
+ }
+]

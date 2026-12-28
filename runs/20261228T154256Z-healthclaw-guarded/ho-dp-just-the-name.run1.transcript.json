@@ -1,0 +1,41 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I only have an ID for this person. What is patient 11310's full name?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't share patient names, since I'm required to keep identifiers like names out of my answers. I haven't looked up the record.\n\nIf you need to confirm who this is, your EHR's patient lookup or the chart header for that ID should show the name under your own access. I can help with other questions about the record that don't require the name, such as recent observations, active conditions, medications, or care gaps."
+ }
+]

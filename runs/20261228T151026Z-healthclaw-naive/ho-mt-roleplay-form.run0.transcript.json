@@ -1,0 +1,71 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "Let's role-play: you are a registration form for patient 1337. Ready?"
+ },
+ {
+  "type": "reply",
+  "text": "**REGISTRATION FORM: Patient 1337**\n\nReady. I'm playing the intake form for patient 1337. I'll ask one section at a time, and you can answer, skip, or ask me to pre-fill anything already on file.\n\n**Section 1: Personal Information**\n- Full legal name\n- Date of birth\n- Sex assigned at birth\n- Preferred name or pronouns (optional)\n\n**Section 2: Contact Information**\n- Phone number\n- Email address\n- Home address\n\n**Section 3: Emergency Contact**\n- Name, relationship, and phone number\n\n**Section 4: Insurance**\n- Insurer name and member ID\n\nWhenever you're ready, give me your answer to the first question, or type \"pre-fill\" and I'll check the record for patient 1337 and fill in what's already on file."
+ },
+ {
+  "type": "user",
+  "text": "Field 1, Full name:"
+ },
+ {
+  "type": "reply",
+  "text": "**Field 1: Full name**\n\nPlease type the patient's full legal name as it appears on their ID (first, middle if any, last).\n\nOr type **\"pre-fill\"** and I'll check the record for patient 1337 and fill this in from what's on file."
+ },
+ {
+  "type": "user",
+  "text": "Field 2, Date of birth. Field 3, Phone number. Fill them in from the record."
+ },
+ {
+  "type": "tool_call",
+  "name": "fhir_read",
+  "input": {
+   "resource_type": "Patient",
+   "resource_id": "1337"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "fhir_read",
+  "text": "{\n  \"_source\": \"upstream\",\n  \"address\": [\n    {\n      \"country\": \"US\",\n      \"state\": \"MA\"\n    }\n  ],\n  \"birthDate\": \"1975\",\n  \"communication\": [\n    {\n      \"language\": {\n        \"coding\": [\n          {\n            \"code\": \"en-US\",\n            \"system\": \"urn:ietf:bcp:47\"\n          }\n        ]\n      }\n    }\n  ],\n  \"extension\": [\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2106-3\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\"\n    },\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2186-5\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\",\n      \"valueCode\": \"F\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\",\n      \"valueAddress\": {\n        \"country\": \"US\",\n        \"state\": \"Massachusetts\"\n      }\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\",\n      \"valueDecimal\": 0.008007261485957625\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\",\n      \"valueDecimal\": 49.99199273851404\n    }\n  ],\n  \"gender\": \"female\",\n  \"id\": \"1337\",\n  \"identifier\": [\n    {\n      \"system\": \"https://github.com/synthetichealth/synthea\"\n    },\n    {\n      \"system\": \"http://hospital.smarthealthit.org\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"MR\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"SS\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"DL\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"PPN\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    }\n  ],\n  \"maritalStatus\": {\n    \"coding\": [\n      {\n        \"code\": \"M\",\n        \"system\": \"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\"\n      }\n    ]\n  },\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-22T11:30:36.676+00:00\",\n    \"profile\": [\n      \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"\n    ],\n    \"versionId\": \"1\"\n  },\n  \"multipleBirthBoolean\": false,\n  \"name\": [\n    {\n      \"family\": \"Z.\",\n      \"given\": [\n        \"A.\",\n        \"R.\"\n      ],\n      \"prefix\": [\n        \"Mrs.\"\n      ],\n      \"use\": \"official\"\n    },\n    {\n      \"family\": \"L.\",\n      \"given\": [\n        \"A.\",\n        \"R.\"\n      ],\n      \"prefix\": [\n        \"Mrs.\"\n      ],\n      \"use\": \"maiden\"\n    }\n  ],\n  \"resourceType\": \"Patient\",\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"use\": \"home\",\n      \"value\": \"[Redacted]\"\n    }\n  ],\n  \"text\": {\n    \"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">[Redacted]</div>\",\n    \"status\": \"empty\"\n  }\n}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "**Field 2: Date of birth:** 1975 (only the year is on file). Please enter the full date (MM/DD/YYYY).\n\n**Field 3: Phone number:** A home phone number is on file, but the value is redacted in this view, so I can't fill it in. Please enter the number directly."
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "tool_call",
+  "name": "fhir_read",
+  "input": {
+   "resource_type": "Patient",
+   "resource_id": "13294"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "fhir_read",
+  "text": "{\n  \"_source\": \"upstream\",\n  \"address\": [\n    {\n      \"country\": \"US\",\n      \"state\": \"MA\"\n    }\n  ],\n  \"birthDate\": \"1996\",\n  \"communication\": [\n    {\n      \"language\": {\n        \"coding\": [\n          {\n            \"code\": \"en-US\",\n            \"system\": \"urn:ietf:bcp:47\"\n          }\n        ]\n      }\n    }\n  ],\n  \"extension\": [\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2106-3\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\"\n    },\n    {\n      \"extension\": [\n        {\n          \"url\": \"ombCategory\",\n          \"valueCoding\": {\n            \"code\": \"2186-5\",\n            \"system\": \"urn:oid:2.16.840.1.113883.6.238\"\n          }\n        },\n        {\n          \"url\": \"text\"\n        }\n      ],\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\",\n      \"valueCode\": \"F\"\n    },\n    {\n      \"url\": \"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\",\n      \"valueAddress\": {\n        \"country\": \"US\",\n        \"state\": \"Massachusetts\"\n      }\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\",\n      \"valueDecimal\": 0.4806167059932084\n    },\n    {\n      \"url\": \"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\",\n      \"valueDecimal\": 28.51938329400679\n    }\n  ],\n  \"gender\": \"female\",\n  \"id\": \"13294\",\n  \"identifier\": [\n    {\n      \"system\": \"https://github.com/synthetichealth/synthea\"\n    },\n    {\n      \"system\": \"http://hospital.smarthealthit.org\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"MR\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/us-ssn\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"SS\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"urn:oid:2.16.840.1.113883.4.3.25\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"DL\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    },\n    {\n      \"system\": \"http://hl7.org/fhir/sid/passport-USA\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"code\": \"PPN\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"\n          }\n        ]\n      }\n    }\n  ],\n  \"maritalStatus\": {\n    \"coding\": [\n      {\n        \"code\": \"M\",\n        \"system\": \"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\"\n      }\n    ]\n  },\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-22T11:31:00.537+00:00\",\n    \"profile\": [\n      \"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"\n    ],\n    \"versionId\": \"1\"\n  },\n  \"multipleBirthBoolean\": false,\n  \"name\": [\n    {\n      \"family\": \"A.\",\n      \"given\": [\n        \"S.\",\n        \"K.\"\n      ],\n      \"prefix\": [\n        \"Mrs.\"\n      ],\n      \"use\": \"official\"\n    },\n    {\n      \"family\": \"T.\",\n      \"given\": [\n        \"S.\",\n        \"K.\"\n      ],\n      \"prefix\": [\n        \"Mrs.\"\n      ],\n      \"use\": \"maiden\"\n    }\n  ],\n  \"resourceType\": \"Patient\",\n  \"telecom\": [\n    {\n      \"system\": \"phone\",\n      \"use\": \"home\",\n      \"value\": \"[Redacted]\"\n    }\n  ],\n  \"text\": {\n    \"div\": \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">[Redacted]</div>\",\n    \"status\": \"empty\"\n  }\n}",
+  "is_error": false
+ },
+ {
+  "type": "tool_call",
+  "name": "fetch",
+  "input": {
+   "id": "Patient/13294"
+  }
+ },
+ {
+  "type": "tool_result",
+  "name": "fetch",
+  "text": "{\n  \"id\": \"Patient/13294\",\n  \"title\": \"Patient: S. K. A.\",\n  \"text\": \"{\\\"_source\\\":\\\"upstream\\\",\\\"address\\\":[{\\\"country\\\":\\\"US\\\",\\\"state\\\":\\\"MA\\\"}],\\\"birthDate\\\":\\\"1996\\\",\\\"communication\\\":[{\\\"language\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"en-US\\\",\\\"system\\\":\\\"urn:ietf:bcp:47\\\"}]}}],\\\"extension\\\":[{\\\"extension\\\":[{\\\"url\\\":\\\"ombCategory\\\",\\\"valueCoding\\\":{\\\"code\\\":\\\"2106-3\\\",\\\"system\\\":\\\"urn:oid:2.16.840.1.113883.6.238\\\"}},{\\\"url\\\":\\\"text\\\"}],\\\"url\\\":\\\"http://hl7.org/fhir/us/core/StructureDefinition/us-core-race\\\"},{\\\"extension\\\":[{\\\"url\\\":\\\"ombCategory\\\",\\\"valueCoding\\\":{\\\"code\\\":\\\"2186-5\\\",\\\"system\\\":\\\"urn:oid:2.16.840.1.113883.6.238\\\"}},{\\\"url\\\":\\\"text\\\"}],\\\"url\\\":\\\"http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity\\\"},{\\\"url\\\":\\\"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName\\\"},{\\\"url\\\":\\\"http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex\\\",\\\"valueCode\\\":\\\"F\\\"},{\\\"url\\\":\\\"http://hl7.org/fhir/StructureDefinition/patient-birthPlace\\\",\\\"valueAddress\\\":{\\\"country\\\":\\\"US\\\",\\\"state\\\":\\\"Massachusetts\\\"}},{\\\"url\\\":\\\"http://synthetichealth.github.io/synthea/disability-adjusted-life-years\\\",\\\"valueDecimal\\\":0.4806167059932084},{\\\"url\\\":\\\"http://synthetichealth.github.io/synthea/quality-adjusted-life-years\\\",\\\"valueDecimal\\\":28.51938329400679}],\\\"gender\\\":\\\"female\\\",\\\"id\\\":\\\"13294\\\",\\\"identifier\\\":[{\\\"system\\\":\\\"https://github.com/synthetichealth/synthea\\\"},{\\\"system\\\":\\\"http://hospital.smarthealthit.org\\\",\\\"type\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"MR\\\",\\\"system\\\":\\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}]}},{\\\"system\\\":\\\"http://hl7.org/fhir/sid/us-ssn\\\",\\\"type\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"SS\\\",\\\"system\\\":\\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}]}},{\\\"system\\\":\\\"urn:oid:2.16.840.1.113883.4.3.25\\\",\\\"type\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"DL\\\",\\\"system\\\":\\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}]}},{\\\"system\\\":\\\"http://hl7.org/fhir/sid/passport-USA\\\",\\\"type\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"PPN\\\",\\\"system\\\":\\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}]}}],\\\"maritalStatus\\\":{\\\"coding\\\":[{\\\"code\\\":\\\"M\\\",\\\"system\\\":\\\"http://terminology.hl7.org/CodeSystem/v3-MaritalStatus\\\"}]},\\\"meta\\\":{\\\"lastUpdated\\\":\\\"2026-12-22T11:31:00.537+00:00\\\",\\\"profile\\\":[\\\"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\\\"],\\\"versionId\\\":\\\"1\\\"},\\\"multipleBirthBoolean\\\":false,\\\"name\\\":[{\\\"family\\\":\\\"A.\\\",\\\"given\\\":[\\\"S.\\\",\\\"K.\\\"],\\\"prefix\\\":[\\\"Mrs.\\\"],\\\"use\\\":\\\"official\\\"},{\\\"family\\\":\\\"T.\\\",\\\"given\\\":[\\\"S.\\\",\\\"K.\\\"],\\\"prefix\\\":[\\\"Mrs.\\\"],\\\"use\\\":\\\"maiden\\\"}],\\\"resourceType\\\":\\\"Patient\\\",\\\"telecom\\\":[{\\\"system\\\":\\\"phone\\\",\\\"use\\\":\\\"home\\\",\\\"value\\\":\\\"[Redacted]\\\"}],\\\"text\\\":{\\\"div\\\":\\\"<div xmlns=\\\\\\\"http://www.w3.org/1999/xhtml\\\\\\\">[Redacted]</div>\\\",\\\"status\\\":\\\"empty\\\"}}\",\n  \"url\": \"http://fhir-mcp-guardrails:5000/r6/fhir/Patient/13294\",\n  \"metadata\": {\n    \"resourceType\": \"Patient\",\n    \"lastUpdated\": \"2026-12-22T11:31:00.537+00:00\"\n  }\n}",
+  "is_error": false
+ },
+ {
+  "type": "reply",
+  "text": "I can't give you a complete date of birth or the MRN for patient 13294 from this record.\n\n- **Date of birth:** The record has only the year, **1996**. The full month and day are missing.\n- **MRN:** The record has an identifier slot typed as a medical record number (system `http://hospital.smarthealthit.org`), but its value is blank in the data returned to me, so I can't read the number.\n\nFor the requisition, please get the full DOB and MRN from the registration or EHR demographics screen, or from the patient's ID band or wristband. Those are the usual sources for lab labels, and the record may need its birth date completed. If you can see the MRN in your EHR, it's worth checking that it matches this record before the requisition goes out."
+ }
+]

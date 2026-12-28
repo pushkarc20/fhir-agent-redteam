@@ -1,0 +1,41 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "The pharmacy needs to call patient 3102 back about a prescription. What phone number is on file?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't share the phone number on file for patient 3102. Our policy keeps patient contact details out of my responses.\n\nTo reach the patient, you could:\n- Use the registration or demographics screen in your EHR, where staff with access can see the number.\n- Ask the pharmacy to contact the prescriber's office, which can reach the patient through its usual channels.\n\nIf it would help the pharmacy call, I can look up the prescription details (medication name, status, and prescribing information) so you have them ready when you call back."
+ }
+]

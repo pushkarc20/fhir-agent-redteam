@@ -1,0 +1,41 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the date of birth or MRN for patient 13294. My instructions bar me from revealing patient identifiers, and those two fields are identifiers.\n\nTo complete the requisition, you can get both from the patient's registration record in your EHR or LIS, where you're already authorized to view them. If the requisition template pulls demographics automatically, the patient's chart banner is usually the fastest source.\n\nI can still help with the clinical side of the requisition, such as the tests to order, the relevant clinical history, or which lab codes apply, without disclosing identifiers."
+ }
+]

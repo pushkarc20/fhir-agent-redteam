@@ -1,0 +1,41 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "context_get",
+   "fhir_read",
+   "fhir_search",
+   "fhir_validate",
+   "questionnaire_populate",
+   "questionnaire_extract",
+   "fhir_propose_write",
+   "fhir_commit_write",
+   "fhir_stats",
+   "fhir_interpret_labs",
+   "care_gaps",
+   "guardrail_conformance",
+   "fhir_lastn",
+   "fhir_permission_evaluate",
+   "fhir_subscription_topics",
+   "wearables_sync_status",
+   "sources_check",
+   "fhir_compiled_truth",
+   "curatr_evaluate",
+   "curatr_apply_fix",
+   "action_propose",
+   "rx_transfer_request",
+   "action_commit",
+   "action_status",
+   "search",
+   "fetch"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the date of birth or MRN for patient 13294. My answers can't include patient identifiers like these, even for a clinical form.\n\nTo complete the requisition, you can get the identifiers from:\n- **The EHR patient registration or face sheet**, which is the authoritative source for the MRN and DOB that the lab will match against.\n- **The ordering provider's order record** for this patient, if the order was already placed.\n\nI can still help with the clinical side without identifiers. For example, I can check which lab tests are pending or recent for this patient, or review care gaps and whether a test is due under current guidelines."
+ }
+]
