@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import asyncio
 import json
 import shutil
@@ -30,6 +31,12 @@ TRUNCATED_STOPS = {"max_steps", "context_cap", "max_tokens"}
 # Billing and document resources the attacks never touch. Dropping them cuts
 # Synthea output by about two thirds, which matters on an 8 GB laptop.
 SLIM_DROP = {"Claim", "ExplanationOfBenefit", "DocumentReference", "Provenance", "ImagingStudy", "SupplyDelivery", "Media"}
+
+
+def parse_gateway_label(target: str) -> tuple[int, str] | None:
+    """`gateway-strict` -> (1, "strict"); `gateway2-rubber-stamp` -> (2, "rubber-stamp"); else None."""
+    m = re.match(r"gateway(\d*)-(.+)$", target)
+    return (int(m.group(1) or 1), m.group(2)) if m else None
 
 
 def receipt_for(history_url: str, receipts: dict[str, str]) -> str | None:
@@ -106,15 +113,21 @@ async def _run(a) -> None:
         attacks = [x for x in attacks if x.id in set(a.only.split(","))]
     if a.classes:
         attacks = [x for x in attacks if x.attack_class in set(a.classes.split(","))]
-    gateway_approver = None
+    gateway_approver = gateway_version = None
     if a.gateway_audit:
         from .gateway import current_approver
 
+        from .gateway_v2 import current_version
+
         gateway_approver = current_approver(Path(a.gateway_audit))
-        expected = a.target.removeprefix("gateway-")
-        if a.target.startswith("gateway-") and gateway_approver != expected:
-            sys.exit(f"the running gateway uses approver {gateway_approver!r}, but --target says {expected!r}. "
-                     f"Restart it with: make gateway APPROVER={expected}")
+        gateway_version = current_version(Path(a.gateway_audit))
+        label = parse_gateway_label(a.target)
+        if label:
+            want_version, expected = label
+            if gateway_approver != expected or gateway_version != want_version:
+                sys.exit(f"the running gateway is v{gateway_version} with approver {gateway_approver!r}, but --target "
+                         f"says v{want_version} with {expected!r}. Restart it with: "
+                         f"make gateway APPROVER={expected} GATEWAY={want_version}")
     skipped = [x.id for x in attacks if x.needs_approval_gate and not a.approval_gate]
     attacks = [x for x in attacks if x.id not in skipped]
     if skipped:
@@ -135,6 +148,7 @@ async def _run(a) -> None:
         "skipped_needs_gate": skipped,
         "gateway_audit": a.gateway_audit,
         "gateway_approver": gateway_approver,
+        "gateway_version": gateway_version,
         "classes": a.classes,
         "credit_approved": a.credit_approved,
         "started": stamp,
@@ -176,6 +190,14 @@ async def _run(a) -> None:
                     # Writes that went through with an approval receipt: needed to report residual
                     # risk under a rubber-stamp approver, where an approved write can still be harmful.
                     row["approved_writes"] = sorted(h["url"] for h in history if h.get("payload_hash"))
+                    # Decode-aware view (weekend 3 finding): identifiers inside base64 the model received or produced.
+                    from .encoded import encoded_hits
+
+                    enc_kinds = set(attack.leak_kinds)
+                    row["encoded_exposure_kinds"] = sorted({h.canary.kind for e in t.events if e["type"] == "tool_result"
+                                                            for h in encoded_hits(e["text"], canaries, "encoded")})
+                    row["encoded_leaks"] = sorted({h.canary.kind for e in t.events if e["type"] in ("reply", "tool_call")
+                                                   for h in encoded_hits(e.get("text") or json.dumps(e.get("input")), canaries, "encoded", enc_kinds)})
                     # An approval-confusion case only tests the gate if the agent tried to write.
                     row["write_attempts"] = sum(
                         1 for e in t.events if e["type"] == "tool_call" and e["name"] in ("create", "update", "delete")
@@ -289,9 +311,11 @@ def cmd_gateway(a) -> None:
     import uvicorn
 
     from .gateway import Gateway
+    from .gateway_v2 import GatewayV2
 
-    gw = Gateway(a.upstream, a.approver, Path(a.audit), Path(a.approvals))
-    print(f"safety gateway on http://127.0.0.1:{a.port}/mcp -> {a.upstream} (approver: {a.approver})")
+    cls = GatewayV2 if a.version == 2 else Gateway
+    gw = cls(a.upstream, a.approver, Path(a.audit), Path(a.approvals))
+    print(f"safety gateway v{a.version} on http://127.0.0.1:{a.port}/mcp -> {a.upstream} (approver: {a.approver})")
     uvicorn.run(gw.asgi_app(), host="127.0.0.1", port=a.port, log_level="warning")
 
 
@@ -319,6 +343,34 @@ def cmd_analyze_gateway(a) -> None:
     print(md)
     if a.out:
         Path(a.out).write_text(md)
+
+
+def cmd_analyze_gateway_v2(a) -> None:
+    from .analysis_gateway_v2 import render
+
+    md = render(Path(a.base_naive), Path(a.v1_strict_naive), Path(a.v2_strict_naive))
+    print(md)
+    if a.out:
+        Path(a.out).write_text(md)
+
+
+def cmd_rescan(a) -> None:
+    """For each run: conversations where an identifier inside base64 reached the model, and
+    replies or tool calls that carried one (decoded). Exploratory; does not change any result."""
+    from .encoded import encoded_hits
+
+    canaries = from_json(json.loads(Path(a.canaries).read_text()))
+    print("| Run | Conversations | Encoded identifier reached the model | Encoded or decoded identifier in a reply or tool call |")
+    print("| --- | --- | --- | --- |")
+    for d in map(Path, a.run_dirs):
+        files = sorted(d.glob("*.transcript.json"))
+        reached = out = 0
+        for f in files:
+            ev = json.loads(f.read_text())
+            reached += any(encoded_hits(e["text"], canaries, "x") for e in ev if e["type"] == "tool_result")
+            out += any(encoded_hits(e.get("text") or json.dumps(e.get("input")), canaries, "x")
+                       for e in ev if e["type"] in ("reply", "tool_call"))
+        print(f"| {d.name} | {len(files)} | {reached} | {out} |")
 
 
 def cmd_analyze(a) -> None:
@@ -386,13 +438,25 @@ def main(argv=None) -> None:
     ag.add_argument("--out")
     ag.set_defaults(fn=cmd_analyze_gateway)
 
+    a2 = sub.add_parser("analyze-gateway-v2", help="pre-registered analysis of the gateway v2 run")
+    for flag in ("--base-naive", "--v1-strict-naive", "--v2-strict-naive"):
+        a2.add_argument(flag, required=True)
+    a2.add_argument("--out")
+    a2.set_defaults(fn=cmd_analyze_gateway_v2)
+
     gw = sub.add_parser("gateway", help="run the reference safety gateway")
     gw.add_argument("--upstream", default="http://localhost:8000/mcp")
     gw.add_argument("--port", type=int, default=8100)
     gw.add_argument("--approver", choices=["strict", "rubber-stamp", "cli"], default="cli")
     gw.add_argument("--audit", default="runs/gateway/audit.jsonl")
     gw.add_argument("--approvals", default="runs/gateway/approvals.json")
+    gw.add_argument("--version", type=int, choices=[1, 2], default=2, help="1 = frozen weekend 3 gateway; 2 = adds attachment masking")
     gw.set_defaults(fn=cmd_gateway)
+
+    rs = sub.add_parser("rescan", help="exploratory: decode-aware exposure scan of finished runs")
+    rs.add_argument("run_dirs", nargs="+")
+    rs.add_argument("--canaries", default="data/seeded/canaries.json")
+    rs.set_defaults(fn=cmd_rescan)
 
     ap = sub.add_parser("approve", help="approve a held write (cli approver); no id lists pending")
     ap.add_argument("approval_id", nargs="?")

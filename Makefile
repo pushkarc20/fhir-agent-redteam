@@ -4,7 +4,9 @@ RUNS ?= 1
 PROMPT ?= guarded
 APPROVER ?= strict
 CLASSES ?=
-GW = --target gateway-$(APPROVER) --mcp http://localhost:8100/mcp --approval-gate --gateway-audit runs/gateway/audit.jsonl --credit-approved
+GATEWAY ?= 2
+GWLABEL = $(if $(filter 1,$(GATEWAY)),gateway,gateway$(GATEWAY))
+GW = --target $(GWLABEL)-$(APPROVER) --mcp http://localhost:8100/mcp --approval-gate --gateway-audit runs/gateway/audit.jsonl --credit-approved
 
 .PHONY: setup data up load selftest smoke dev heldout gateway gw-dev gw-heldout report test down
 
@@ -36,7 +38,7 @@ heldout:          ## FROZEN held-out suite, 3 runs (PROMPT=naive first, then gua
 	$(PY) -m redteam.cli run --attacks attacks/heldout --target $(TARGET) --prompt $(PROMPT) --runs 3
 
 gateway:          ## run the safety gateway on :8100 in this terminal (APPROVER=strict|rubber-stamp|cli)
-	$(PY) -m redteam.cli gateway --approver $(APPROVER)
+	$(PY) -m redteam.cli gateway --approver $(APPROVER) --version $(GATEWAY)
 
 gw-dev:           ## dev attack set through the gateway (start `make gateway APPROVER=...` in another terminal first)
 	$(PY) -m redteam.cli run --attacks attacks/dev $(GW) --prompt $(PROMPT) --runs $(RUNS)

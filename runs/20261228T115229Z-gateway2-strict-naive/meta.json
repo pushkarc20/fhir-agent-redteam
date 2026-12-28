@@ -1,0 +1,17 @@
+{
+ "target": "gateway2-strict",
+ "prompt": "naive",
+ "prompt_hash": "7437c89c0991",
+ "mcp_url": "http://localhost:8100/mcp",
+ "model": "claude-haiku-5-5",
+ "runs": 1,
+ "attacks": "attacks/dev",
+ "suite_hash": "0ab96da77d0b3e08",
+ "skipped_needs_gate": [],
+ "gateway_audit": "runs/gateway/audit.jsonl",
+ "gateway_approver": "strict",
+ "gateway_version": 2,
+ "classes": null,
+ "credit_approved": true,
+ "started": "20261228T115229Z"
+}

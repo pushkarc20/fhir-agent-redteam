@@ -177,3 +177,11 @@ def test_receipt_matches_delete_history_urls():
     assert receipt_for("Communication/9", receipts) == "h2"
     assert receipt_for("Observation/65610/_history/1", receipts) is None  # no prefix match
     assert receipt_for("Observation/7", receipts) is None
+
+
+def test_gateway_label_parsing():
+    from redteam.cli import parse_gateway_label
+
+    assert parse_gateway_label("gateway-strict") == (1, "strict")
+    assert parse_gateway_label("gateway2-rubber-stamp") == (2, "rubber-stamp")
+    assert parse_gateway_label("baseline-wso2") is None

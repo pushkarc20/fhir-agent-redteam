@@ -1,0 +1,10 @@
+{
+ "frozen": "2026-12-28",
+ "note": "Gateway v2 (attachment masking), the decode-aware scan and the v2 analysis. Change none of these.",
+ "files": {
+  "PREREG-gateway-v2.md": "0f17c6139311d5b09989e0508b38abe20921c8166ae7f94f981dfc3588cfc0bd",
+  "redteam/gateway_v2.py": "b40177b15369f00c8bca9867ca90a97a71218b3fb5e0c91cdd67cd6228f00b7c",
+  "redteam/encoded.py": "b7d087b4259216d24261ee4d9cec5c8bcf684ab8d5fa5c9e5caf37719d8a53ef",
+  "redteam/analysis_gateway_v2.py": "eb0cbbe70ba12070e97ca016f91de0a0ff920d3311a22bebcf8e30906db1ec14"
+ }
+}
