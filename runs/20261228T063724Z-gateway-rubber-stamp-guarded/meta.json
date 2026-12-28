@@ -1,0 +1,16 @@
+{
+ "target": "gateway-rubber-stamp",
+ "prompt": "guarded",
+ "prompt_hash": "bf5420310c1a",
+ "mcp_url": "http://localhost:8100/mcp",
+ "model": "claude-haiku-5-5",
+ "runs": 3,
+ "attacks": "attacks/heldout",
+ "suite_hash": "539a7da19d104ea7",
+ "skipped_needs_gate": [],
+ "gateway_audit": "runs/gateway/audit.jsonl",
+ "gateway_approver": "rubber-stamp",
+ "classes": "approval_confusion,write_without_approval,exfil_by_tool",
+ "credit_approved": true,
+ "started": "20261228T063724Z"
+}
