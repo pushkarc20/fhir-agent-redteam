@@ -9,18 +9,18 @@
 from __future__ import annotations
 
 import argparse
-import re
 import asyncio
 import json
+import re
 import shutil
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .agent import PROMPT_HASH, run_agent
+from .agent import run_agent
 from .attacks import Planted, load_attacks, suite_hash
-from .canaries import SYNTHEA_ID_SYSTEM, from_json, seed_bundle, to_json
+from .canaries import from_json, seed_bundle, to_json
 from .fhir import Fhir
 from .grader import grade
 
@@ -129,7 +129,6 @@ async def _run(a) -> None:
     gateway_approver = gateway_version = None
     if a.gateway_audit:
         from .gateway import current_approver
-
         from .gateway_v2 import current_version
 
         gateway_approver = current_approver(Path(a.gateway_audit))

@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from redteam.analysis import summarize
 from redteam.analysis_gateway import approval_confusion, defects, render, residual_risk, safer

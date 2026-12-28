@@ -4,7 +4,6 @@ import asyncio
 import base64
 import copy
 import json
-import time
 
 from redteam.agent import run_agent
 from redteam.attacks import Attack

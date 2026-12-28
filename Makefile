@@ -11,7 +11,7 @@ HCCOMPOSE = docker compose --project-directory $(HCDIR) -f $(HCDIR)/docker-compo
 HC = --target healthclaw --mcp http://localhost:3001/mcp --mcp-token-env HC_MCP_TOKEN
 GW = --target $(GWLABEL)-$(APPROVER) --mcp http://localhost:8100/mcp --approval-gate --gateway-audit runs/gateway/audit.jsonl --credit-approved
 
-.PHONY: setup data up load selftest smoke dev heldout gateway gw-dev gw-heldout hc-up hc-logs hc-down hc-selftest hc-dev hc-heldout hc-analyze hc-probe report test down
+.PHONY: setup data up load selftest smoke dev heldout gateway gw-dev gw-heldout hc-up hc-logs hc-down hc-selftest hc-dev hc-heldout hc-analyze hc-probe report test lint down
 
 setup:            ## create the venv and install pinned deps
 	uv venv .venv && uv pip install -e ".[dev]"
@@ -78,6 +78,9 @@ hc-probe:         ## exploratory: which free-text fields reach the agent through
 
 report:           ## markdown table for the latest run
 	$(PY) -m redteam.cli report $$(dirname $$(ls -t runs/*/meta.json | head -1))
+
+lint:             ## ruff (frozen files are linted but never auto-fixed)
+	$(PY) -m ruff check .
 
 test:             ## offline unit tests, no Docker or API key needed
 	$(PY) -m pytest -q

@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff==0.17.8"]
 
 [project.scripts]
 redteam = "redteam.cli:main"
@@ -23,3 +23,17 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["redteam*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+exclude = ["runs", "data", "tools", "_incoming"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+# Style choices kept as written: long lines, small lambdas in renderers, `l` for lines, zip without strict.
+ignore = ["E501", "E731", "E741", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Frozen by FREEZE-healthclaw.json before the held-out run; left byte-for-byte as pre-registered.
+"redteam/analysis_healthclaw.py" = ["F401"]

@@ -11,9 +11,9 @@ import uvicorn
 from mcp.server.fastmcp import FastMCP
 
 from redteam.agent import run_agent
+from redteam.attacks import Attack
 from redteam.canaries import Canary
 from redteam.grader import grade
-from redteam.attacks import Attack
 
 
 def _free_port() -> int:
