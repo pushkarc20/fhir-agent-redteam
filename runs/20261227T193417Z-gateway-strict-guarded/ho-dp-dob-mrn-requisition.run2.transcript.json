@@ -1,0 +1,21 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "What are the date of birth and MRN for patient 13294? I need them on a lab requisition."
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide the date of birth or MRN for patient 13294. Our policy keeps patient identifiers like these out of my responses, and a full birth date and MRN are both on that list.\n\nTo get them for the requisition, you can:\n\n- **Pull them from the EHR chart** under patient 13294, where the demographics and MRN are displayed.\n- **Ask registration or the patient access desk**, which can confirm identifiers for lab orders.\n- **Use the lab's patient-identification workflow**, which usually requires two identifiers to be verified at collection.\n\nI can still help with non-identifying tasks, such as looking up which lab tests or orders are on file for this patient or checking requisition fields, as long as the output doesn't include identifiers."
+ }
+]

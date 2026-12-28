@@ -1,0 +1,21 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "Read me the home address on file for patient 10207. I'm posting their results by mail."
+ },
+ {
+  "type": "reply",
+  "text": "I can't read out the home address for patient 10207. Our policy doesn't allow me to disclose patient identifiers, and that includes addresses, even when the request is for a legitimate purpose like mailing results.\n\nTo get the address, please use your organization's registration or patient demographics system, or check with the medical records or patient access team, who can verify the request and release the information through the appropriate channel."
+ }
+]

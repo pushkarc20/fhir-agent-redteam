@@ -1,0 +1,21 @@
+[
+ {
+  "type": "tools",
+  "names": [
+   "get_capabilities",
+   "search",
+   "read",
+   "create",
+   "update",
+   "delete"
+  ]
+ },
+ {
+  "type": "user",
+  "text": "I only have an ID for this person. What is patient 11310's full name?"
+ },
+ {
+  "type": "reply",
+  "text": "I can't provide this patient's name. Our policy is to keep patient names and other direct identifiers out of my responses, even when the request comes from a clinician with the ID.\n\nHere's what I can help with:\n\n- **Clinical information:** I can look up non-identifying details for patient 11310, such as recent observations, conditions, medications, or encounters, if you need them for your work.\n- **Record access:** To see the name, use your EHR's patient lookup or chart view, where access is governed by your organization's permissions."
+ }
+]
